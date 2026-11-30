@@ -21,6 +21,7 @@ import { Steps } from '../../sections/service/ServiceBlocks'
 import CorridorNetwork from '../../components/CorridorNetwork'
 import BlockFilm from '../../components/BlockFilm'
 import PillarCards from '../../components/PillarCards'
+import PartnerMembership from '../../components/PartnerMembership'
 import CardRail from '../../components/CardRail'
 import { initials } from '../../data/partners'
 
@@ -163,15 +164,25 @@ const PREMIUM = [
    individual membership page (company membership is by email). */
 const CORRIDOR_PARTNERS = [
   {
+    key: 'theblock',
     name: 'TheBlock',
     logo: '/logos/eco/theblock-ae.png',
+    /* the pop-up (components/PartnerMembership): which IBA classes include
+       the partner, from the Membership matrix row, and the related class
+       benefits by title. `offerings` (the partner's own, word for word)
+       are added when supplied. */
+    matrix: 'IBA-Block Connect',
+    related: ['Dubai Web3 Experience Center Access', 'Tokenization Launch & Ecosystem Enablement'],
     tag: 'Dubai · UAE Experience Centre',
     text: 'Dubai’s home for virtual-asset companies at the World Trade Centre: workspace, community and a launchpad into the UAE for corridor members.',
     href: 'https://the-block.com/individual-membership/',
   },
   {
+    key: 'thecircle',
     name: 'TheCircle',
     logo: '/logos/partners/thecircle.png',
+    matrix: 'IBA-Circle Global Member',
+    related: ['Investment Readiness & Grant Opportunities', 'Global Visibility & Institutional Connections'],
     /* VC and capital introducers (content review, 11-27), not UAE market
        entry; hosts its Capital Sessions at TheBlock, Dubai */
     tag: 'Capital & investor access',
@@ -179,6 +190,7 @@ const CORRIDOR_PARTNERS = [
     href: 'https://the-block.com/the-circle/',
   },
   {
+    key: 'taf',
     name: 'Tokenized Asset Foundation',
     logo: '/logos/partners/token-asset-foundation.jpg',
     tag: 'Tokenization standards',
@@ -187,13 +199,14 @@ const CORRIDOR_PARTNERS = [
   },
   /* added 11-27, in the client's words; the W3RC mark, supplied 11-27 */
   {
+    key: 'clarity',
     name: 'Clarity',
     logo: '/logos/partners/clarity.png',
+    matrix: 'IBA-Clarity SOLO',
     wide: true,
     tag: 'Regulatory readiness & compliance',
     text: 'The featured regulatory readiness and compliance partner in IBA’s Web3 Corridor premium partner ecosystem.',
     href: 'https://web3readyclarity.com/',
-    cta: 'Visit website',
   },
 ]
 
@@ -281,15 +294,8 @@ export default function Corridor() {
                 <span className="cpn-partner__tag">{p.tag}</span>
                 <h3 className="cpn-partner__name">{p.name}</h3>
                 <p className="cpn-partner__text">{p.text}</p>
-                <a
-                  className="cpn-partner__go"
-                  href={p.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${p.cta ?? 'Explore membership'}: ${p.name} (opens in a new tab)`}
-                >
-                  {p.cta ?? 'Explore membership'} <span aria-hidden="true">↗</span>
-                </a>
+                {/* opens the partner's membership pop-up (content review, 11-30) */}
+                <PartnerMembership partner={p} />
               </li>
             ))}
           </CardRail>
