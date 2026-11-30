@@ -436,6 +436,7 @@ for i, (k, v) in enumerate(legend):
     c = wdb.cell(r + 1 + i, 2, v)
     c.font = font(color=MUTED)
     c.alignment = Alignment(wrap_text=True, vertical='top')
+wdb.cell(r + 2 + len(legend), 1, 'Web3 Corridor · An initiative by India Blockchain Alliance · IBA is managed by Northstar Tecq').font = font(size=8, color=MUTED)
 wdb.freeze_panes = 'A5'
 
 for sh in wb.worksheets:
@@ -444,6 +445,10 @@ for sh in wb.worksheets:
     sh.page_setup.fitToWidth = 1
     sh.page_setup.fitToHeight = 0
     sh.sheet_properties.pageSetUpPr.fitToPage = True
+    sh.oddFooter.left.text = 'Web3 Corridor · An initiative by India Blockchain Alliance · IBA is managed by Northstar Tecq'
+    sh.oddFooter.left.size = 8
+    sh.oddFooter.right.text = 'Page &P of &N'
+    sh.oddFooter.right.size = 8
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 wb.save(OUT)

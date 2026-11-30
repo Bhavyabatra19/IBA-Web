@@ -213,7 +213,7 @@ function letter(key) {
             children: [
               new Paragraph({
                 border: { top: { style: BorderStyle.SINGLE, size: 4, color: 'E2DFDD', space: 6 } },
-                children: runs([{ red: '■ ' }, { b: 'Web3 Corridor' }, ' · An initiative by India Blockchain Alliance. Membership billing and payments: Northstar Tecq.'], { size: 15, color: MUTED }),
+                children: runs([{ red: '■ ' }, { b: 'Web3 Corridor' }, ' · An initiative by India Blockchain Alliance · IBA is managed by Northstar Tecq.'], { size: 15, color: MUTED }),
               }),
             ],
           }),

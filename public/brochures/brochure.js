@@ -59,7 +59,7 @@
   }[KEY]
 
   /* pages: page numbers are written as __N__ and filled in at the end */
-  const foot = () => `<div class="pg__foot"><span><i>■</i> Web3 Corridor · ${T.name}</span><span>__N__</span></div>`
+  const foot = () => `<div class="pg__foot"><span><i>■</i> Web3 Corridor · ${T.name} · IBA is managed by Northstar Tecq</span><span>__N__</span></div>`
   const page = (inner, cls = '') => `<div class="page ${cls}"><div class="pg">${inner}${foot()}</div></div>`
 
   const cover = () => `
@@ -76,7 +76,7 @@
         <p class="cover__sub">${XCH ? '12-week Launch Sprint' : T.sub}</p>
         <span class="cover__tag">${T.tagline}</span>
       </div>
-      <div class="cover__foot"><span>Membership brochure</span><span>2026–27</span></div>
+      <div class="cover__foot"><span>Membership brochure · IBA is managed by Northstar Tecq</span><span>2026–27</span></div>
       <div class="cover__metal metal--${KEY}"></div>
     </div></div>`
 
@@ -233,7 +233,7 @@
         <a class="btn btn--red" href="mailto:hello@indiablockchainalliance.org?subject=${encodeURIComponent(T.name + ' membership')}">Request membership</a>
         <a class="btn" href="/connect">Talk to us</a>
       </div>
-      <div class="price__foot"><span>hello@indiablockchainalliance.org<br>indiablockchainalliance.org</span><img src="/iba-logo-dark.png" alt="India Blockchain Alliance"></div>
+      <div class="price__foot"><span>hello@indiablockchainalliance.org<br>indiablockchainalliance.org<br>IBA is managed by Northstar Tecq</span><img src="/iba-logo-dark.png" alt="India Blockchain Alliance"></div>
     </div></div>`
 
   /* book ----------------------------------------------------------- */

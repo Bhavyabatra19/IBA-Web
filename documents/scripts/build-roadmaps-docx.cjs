@@ -90,7 +90,7 @@ const footer = (text) =>
         children: [
           run('■ ', { size: 14, color: RED }),
           run('Web3 Corridor', { size: 14, color: INK, bold: true }),
-          run(` · ${text}`, { size: 14, color: MUTED }),
+          run(` · ${text} · IBA is managed by Northstar Tecq`, { size: 14, color: MUTED }),
           run('\tPAGE ', { size: 13, color: MUTED, characterSpacing: 30 }),
           new TextRun({ children: [PageNumber.CURRENT], size: 13, color: MUTED, font: FONT }),
           run(' / ', { size: 13, color: MUTED }),

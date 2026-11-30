@@ -74,7 +74,7 @@ const footer = new Footer({
     tabStops: [{ type: TabStopType.RIGHT, position: W }],
     children: [
       run('■ ', { size: 13, color: RED }), run('Web3 Corridor', { size: 13, bold: true }),
-      run(' · An initiative by India Blockchain Alliance. Partner billing and payments are handled by Northstar Tecq.', { size: 13, color: MUTED }),
+      run(' · An initiative by India Blockchain Alliance · IBA is managed by Northstar Tecq.', { size: 13, color: MUTED }),
       run('\tPAGE ', { size: 12, color: MUTED, sp: 30 }), new TextRun({ children: [PageNumber.CURRENT], size: 12, color: MUTED, font: FONT }),
       run(' / ', { size: 12, color: MUTED }), new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 12, color: MUTED, font: FONT }),
     ],
