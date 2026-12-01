@@ -36,7 +36,7 @@ const TRACKS = [
   },
 ]
 
-const PLANS = {
+export const PLANS = {
   /* the three Web3 Corridor memberships (content review, 11-14-2026): one
      set of tiers in place of the Founder & Investor and Tokenization &
      Institutions tracks */
@@ -111,7 +111,7 @@ const PLANS = {
 /* the full Web360 Club matrix (IBA Membership Matrix, 11-13-2026), row by
    row: what each class includes (true, or a note such as how many a year),
    shown as a comparison table under the cards. No prices (by request). */
-const MATRIX = [
+export const MATRIX = [
   ['Verified Club badge', true, true, true],
   ['IBA SafeVault: data room, corporate documents and KYC/KYB', true, true, true],
   ['Roundtable invitations and the members’ roundup', '2 a year', '4 a year', '6 a year'],
@@ -140,7 +140,7 @@ const MATRIX = [
   /* across every class (by request, 11-23); its details to follow */
   ['IBA-Clarity SOLO', true, true, true],
 ]
-const CLASSES = ['Club Class', 'Premier Class', 'Gold Class']
+export const CLASSES = ['Club Class', 'Premier Class', 'Gold Class']
 
 const Mark = ({ v }) =>
   v === true ? (
