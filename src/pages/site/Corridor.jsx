@@ -16,7 +16,7 @@
  * grey, dark, white, dark, white, and then the site's dark CTA band (brandbook.css, "Web3 Corridor grounds").
  */
 
-import { PageHero, Section, SubHead, Cards, Stats, Btn } from '../../components/Kit'
+import { PageHero, Section, Cards, Stats, Btn } from '../../components/Kit'
 import CorridorNetwork from '../../components/CorridorNetwork'
 import BlockFilm from '../../components/BlockFilm'
 import PillarCards from '../../components/PillarCards'
@@ -82,13 +82,14 @@ const DIRECTIONS = [
   },
 ]
 
+/* each with a line icon (24 grid), for the coloured tiles (12-01) */
 const XCHANGE = [
-  { title: 'Corridor concierge', text: 'A named cross-border point of contact for eligible higher-tier members.' },
-  { title: 'Soft-landing desk', text: 'On-ground launch coordination, market navigation and partner access.' },
-  { title: 'Founder rooms', text: 'Closed-door peer problem-solving and curated business introductions.' },
-  { title: 'Regulatory radar', text: 'Plain-language briefings on regulatory changes affecting cross-border plans.' },
-  { title: 'Buyer pathways', text: 'Introductions to enterprise buyers, channels and market participants.' },
-  { title: 'Two-market perks', text: 'Partner offers and founder community connections across India and the UAE.' },
+  { title: 'Corridor concierge', text: 'A named cross-border point of contact for eligible higher-tier members.', icon: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" /><path d="M16.5 4.5l1.5-1.5M19 7h2" /></> },
+  { title: 'Soft-landing desk', text: 'On-ground launch coordination, market navigation and partner access.', icon: <><path d="M3 18h18M5 18l2-6h10l2 6" /><path d="M9 12V8a3 3 0 0 1 6 0v4" /></> },
+  { title: 'Founder rooms', text: 'Closed-door peer problem-solving and curated business introductions.', icon: <><path d="M4 20V6l8-3 8 3v14" /><path d="M9 20v-5h6v5M9 9h.01M15 9h.01" /></> },
+  { title: 'Regulatory radar', text: 'Plain-language briefings on regulatory changes affecting cross-border plans.', icon: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><path d="M12 12l5-5" /></> },
+  { title: 'Buyer pathways', text: 'Introductions to enterprise buyers, channels and market participants.', icon: <><path d="M4 17 9 12l4 4 7-8" /><path d="M15 8h5v5" /></> },
+  { title: 'Two-market perks', text: 'Partner offers and founder community connections across India and the UAE.', icon: <><rect x="4" y="9" width="16" height="11" rx="1.5" /><path d="M12 9v11M4 13h16M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9Zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9Z" /></> },
 ]
 
 const SPRINT = [
@@ -349,9 +350,14 @@ const CORRIDOR_PARTNERS = [
 
 const Arrow = () => <span aria-hidden="true">→</span>
 
+/* The Gold Xchange cohort's colourway (content review, 12-01): 'a' black,
+   red and gold; 'b' gold, white, red and black. brandbook.css,
+   .w3p[data-gxc] */
+const GXC = 'a'
+
 export default function Corridor() {
   return (
-    <div className="w3p">
+    <div className="w3p" data-gxc={GXC}>
       <PageHero
         id="corridor"
         aside={<HeroMap />}
@@ -402,16 +408,6 @@ export default function Corridor() {
         }
         lede="Gold members of the Indo–UAE Startup Xchange enter a structured 12-week launch sprint: a guided route from the decision to enter the other market to the first real signal from it, with corridor support at every stage."
       >
-        <ul className="gxc-facts" data-rise>
-          <li>
-            <b>2</b> cohorts a year
-          </li>
-          <li>
-            <b>20–25</b> startups each
-          </li>
-          <li>Demo day &amp; soft-landing support</li>
-        </ul>
-
         <ol className="gxc-sprint" data-rise aria-label="The 12-week launch sprint">
           {SPRINT.map((s, i) => (
             <li className="gxc-phase" key={s.name} style={{ '--weeks': s.weeks }}>
@@ -428,17 +424,26 @@ export default function Corridor() {
           ))}
         </ol>
 
-        <p className="gxc-close" data-rise>
-          The programme runs two cohorts a year of 20–25 startups each, and closes with a demo day and soft-landing
-          support in the destination market.
-        </p>
-        <div className="pk-actions" data-rise>
-          <Btn enquiry={ENQUIRY}>
-            Apply for the Gold cohort <Arrow />
-          </Btn>
-          <Btn href="#xchange" variant="ghost">
-            About the Xchange
-          </Btn>
+        {/* the facts and the asks on one row (12-01: a smaller box); the
+            closing sentence said the same as the badges and is folded in */}
+        <div className="gxc-bar" data-rise>
+          <ul className="gxc-facts">
+            <li>
+              <b>2</b> cohorts a year
+            </li>
+            <li>
+              <b>20–25</b> startups each
+            </li>
+            <li>Demo day &amp; soft-landing support</li>
+          </ul>
+          <div className="pk-actions">
+            <Btn enquiry={ENQUIRY}>
+              Apply for the Gold cohort <Arrow />
+            </Btn>
+            <Btn href="#xchange" variant="ghost">
+              About the Xchange
+            </Btn>
+          </div>
         </div>
       </Section>
 
@@ -514,11 +519,52 @@ export default function Corridor() {
         title="Build in one market. Belong in both."
         lede="A distinct, year-round membership for startups moving between India and the UAE, combining setup, compliance, market access, capital, talent and founder community."
       >
-        <Cards items={DIRECTIONS} cols={2} />
-        <Cards items={XCHANGE} cols={3} />
-        <SubHead lede="Founder-led; incorporated or incorporation-ready; a scalable product or service; and a clear cross-border objective. The programme runs two cohorts a year of 20–25 startups each, with sponsor scholarship opportunities.">
-          Who can apply
-        </SubHead>
+        {/* coloured (content review, 12-01): the two directions as red and
+            black cards with an exchange badge between them, the six
+            benefits on red icon tiles, and who can apply as a callout */}
+        <div className="xcx-dirs" data-rise>
+          {DIRECTIONS.map((d, i) => (
+            <article className={`xcx-dir xcx-dir--${i ? 'b' : 'a'}`} key={d.tag}>
+              <span className="xcx-dir__tag">{d.tag}</span>
+              <h3 className="xcx-dir__title">{d.title}</h3>
+              <p className="xcx-dir__text">{d.text}</p>
+              <ol className="xcx-dir__steps">
+                {d.list.map((x, n) => (
+                  <li key={x}>
+                    <span aria-hidden="true">{n + 1}</span>
+                    {x}
+                  </li>
+                ))}
+              </ol>
+            </article>
+          ))}
+          <span className="xcx-swap" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4" />
+            </svg>
+          </span>
+        </div>
+
+        <ul className="xcx-perks" data-rise>
+          {XCHANGE.map((c) => (
+            <li className="xcx-perk" key={c.title}>
+              <span className="xcx-perk__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">{c.icon}</svg>
+              </span>
+              <h3 className="xcx-perk__title">{c.title}</h3>
+              <p className="xcx-perk__text">{c.text}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="xcx-apply" data-rise>
+          <h3>Who can apply</h3>
+          <p>
+            Founder-led; incorporated or incorporation-ready; a scalable product or service; and a clear cross-border
+            objective. The programme runs two cohorts a year of 20–25 startups each, with sponsor scholarship
+            opportunities.
+          </p>
+        </div>
       </Section>
 
       <Section
