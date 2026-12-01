@@ -12,8 +12,9 @@
  *      (`partner.matrix`, e.g. 'IBA-Block Connect'), so the two never
  *      disagree, and the class benefits that relate to the partner
  *      (`partner.related`, by benefit title, from the same data)
- *   3. Enquire about membership (the Let's Talk form), Compare all tiers
- *      (/membership#plans) and a small link to the partner's own site
+ *   3. Enquire about membership (the Let's Talk form) and Compare all
+ *      tiers (/membership#plans). No links to partners' own websites (by
+ *      request, 12-01).
  *
  * A native <dialog>: Escape closes it, focus stays inside it while open
  * and returns to the button after. data-lenis-prevent keeps the page's
@@ -169,11 +170,6 @@ export default function PartnerMembership({ partner }) {
               </Go>
             </span>
           </div>
-          {partner.href && (
-            <a className="pmd__site" href={partner.href} target="_blank" rel="noopener noreferrer">
-              Visit {partner.name}’s website <span aria-hidden="true">↗</span>
-            </a>
-          )}
         </div>
       </dialog>
     </>

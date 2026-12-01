@@ -156,12 +156,11 @@ const PREMIUM = [
 ]
 
 /* Corridor partners: the third section (content review, 11-10), now a
-   carousel (11-14): a short note on each and a link to its own membership
-   page, opened in a new tab. Logos from public/logos. TheCircle's mark is
+   carousel (11-14): a short note on each and an Explore membership pop-up
+   (components/PartnerMembership). Logos from public/logos. TheCircle's mark is
    cut from the supplied white wordmark (thecircle-wordmark-white.png) and
    set in IBA Black, so it reads on the white logo tile.
-   ⚠ TheBlock has no single company-membership page; the link goes to its
-   individual membership page (company membership is by email). */
+   No links to the partners' own websites (by request, 12-01). */
 const CORRIDOR_PARTNERS = [
   {
     key: 'theblock',
@@ -175,7 +174,6 @@ const CORRIDOR_PARTNERS = [
     related: ['Dubai Web3 Experience Center Access', 'Tokenization Launch & Ecosystem Enablement'],
     tag: 'Dubai · UAE Experience Centre',
     text: 'Dubai’s home for virtual-asset companies at the World Trade Centre: workspace, community and a launchpad into the UAE for corridor members.',
-    href: 'https://the-block.com/individual-membership/',
   },
   {
     key: 'thecircle',
@@ -187,7 +185,6 @@ const CORRIDOR_PARTNERS = [
        entry; hosts its Capital Sessions at TheBlock, Dubai */
     tag: 'Capital & investor access',
     text: 'VC and capital introducers at TheBlock, Dubai, connecting founders with venture investors through curated introductions and Capital Sessions on investor readiness.',
-    href: 'https://the-block.com/the-circle/',
   },
   {
     key: 'taf',
@@ -195,7 +192,6 @@ const CORRIDOR_PARTNERS = [
     logo: '/logos/partners/token-asset-foundation.jpg',
     tag: 'Tokenization standards',
     text: 'Advancing tokenized assets and institutional adoption; IBA’s founder serves as its Chief Strategy Advisor.',
-    href: 'https://stofdn.com/membership',
   },
   /* added 11-27, in the client's words; the W3RC mark, supplied 11-27 */
   {
@@ -206,7 +202,6 @@ const CORRIDOR_PARTNERS = [
     wide: true,
     tag: 'Regulatory readiness & compliance',
     text: 'The featured regulatory readiness and compliance partner in IBA’s Web3 Corridor premium partner ecosystem.',
-    href: 'https://web3readyclarity.com/',
   },
 ]
 
