@@ -17,7 +17,6 @@
  */
 
 import { PageHero, Section, SubHead, Cards, Stats, Btn } from '../../components/Kit'
-import { Steps } from '../../sections/service/ServiceBlocks'
 import CorridorNetwork from '../../components/CorridorNetwork'
 import BlockFilm from '../../components/BlockFilm'
 import PillarCards from '../../components/PillarCards'
@@ -93,9 +92,9 @@ const XCHANGE = [
 ]
 
 const SPRINT = [
-  { n: 'Weeks 01–03', name: 'Validate', body: 'Test the cross-border market thesis and readiness to enter the destination market.' },
-  { n: 'Weeks 04–08', name: 'Build', body: 'Develop the market-entry structure, local support and launch foundations.' },
-  { n: 'Weeks 09–12', name: 'Launch', body: 'Execute the market-facing sprint with demo day and soft-landing support.' },
+  { n: 'Weeks 01–03', weeks: 3, name: 'Validate', body: 'Test the cross-border market thesis and readiness to enter the destination market.' },
+  { n: 'Weeks 04–08', weeks: 5, name: 'Build', body: 'Develop the market-entry structure, local support and launch foundations.' },
+  { n: 'Weeks 09–12', weeks: 4, name: 'Launch', body: 'Execute the market-facing sprint with demo day and soft-landing support.' },
 ]
 
 /* The Block, Dubai: the partnership films (public/videos, compressed from
@@ -250,6 +249,61 @@ export default function Corridor() {
         }
       />
 
+      {/* The Gold Xchange cohort, straight under the hero (content review,
+          12-01): a premium band on a slowly moving gold ground, the facts
+          as gold badges and the sprint as a 12-week timeline, each phase as
+          wide as its weeks */}
+      <Section
+        id="xchange-cohort"
+        tone="dark"
+        eyebrow="Premium Program · The Gold Xchange Cohort"
+        title={
+          <>
+            A 12-week route from decision to <span className="gxc-hl">market signal.</span>
+          </>
+        }
+        lede="Gold members of the Indo–UAE Startup Xchange enter a structured 12-week launch sprint: a guided route from the decision to enter the other market to the first real signal from it, with corridor support at every stage."
+      >
+        <ul className="gxc-facts" data-rise>
+          <li>
+            <b>2</b> cohorts a year
+          </li>
+          <li>
+            <b>20–25</b> startups each
+          </li>
+          <li>Demo day &amp; soft-landing support</li>
+        </ul>
+
+        <ol className="gxc-sprint" data-rise aria-label="The 12-week launch sprint">
+          {SPRINT.map((s, i) => (
+            <li className="gxc-phase" key={s.name} style={{ '--weeks': s.weeks }}>
+              <span className="gxc-phase__track" aria-hidden="true">
+                <span className="gxc-phase__dot" />
+              </span>
+              <span className="gxc-phase__weeks">{s.n}</span>
+              <span className="gxc-phase__num" aria-hidden="true">
+                0{i + 1}
+              </span>
+              <h3 className="gxc-phase__name">{s.name}</h3>
+              <p className="gxc-phase__body">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <p className="gxc-close" data-rise>
+          The programme runs two cohorts a year of 20–25 startups each, and closes with a demo day and soft-landing
+          support in the destination market.
+        </p>
+        <div className="pk-actions" data-rise>
+          <Btn enquiry={ENQUIRY}>
+            Apply for the Gold cohort <Arrow />
+          </Btn>
+          <Btn href="#xchange" variant="ghost">
+            About the Xchange
+          </Btn>
+        </div>
+      </Section>
+
       {/* Corridor memberships, straight under the hero (content review,
           11-06): the three pathways as the home page's What IBA Does cards.
           The plans themselves are on the Membership page. */}
@@ -327,19 +381,6 @@ export default function Corridor() {
         <SubHead lede="Founder-led; incorporated or incorporation-ready; a scalable product or service; and a clear cross-border objective. The programme runs two cohorts a year of 20–25 startups each, with sponsor scholarship opportunities.">
           Who can apply
         </SubHead>
-      </Section>
-
-      <Section
-        id="xchange-cohort"
-        tone="card"
-        eyebrow="Premium Program · The Gold Xchange Cohort"
-        title="A 12-week route from decision to market signal."
-        lede={[
-          'Gold members of the Indo–UAE Startup Xchange enter a structured 12-week launch sprint: a guided route from the decision to enter the other market to the first real signal from it, with corridor support at every stage.',
-          'The programme runs two cohorts a year of 20–25 startups each, and closes with a demo day and soft-landing support in the destination market.',
-        ]}
-      >
-        <Steps items={SPRINT} />
       </Section>
 
       <Section
