@@ -15180,3 +15180,17 @@ button.cpn-partner__go:focus-visible { border-color: #ffffff; }
 .tmd__key { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border-radius: 3px; background: rgba(255, 74, 80, 0.35); }
 .tmd__toggle { display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-size: 14px; color: rgba(255, 255, 255, 0.85); cursor: pointer; }
 .tmd__toggle input { width: 18px; height: 18px; accent-color: #ff3a40; cursor: pointer; }
+/* a partner's own tiers in its pop-up */
+.pmd__tier { display: grid; gap: 10px; }
+.pmd__tierName { margin: 0; font-size: 17px; color: #ffffff; }
+.pmd__tierName span { font-size: 13px; color: rgba(255, 255, 255, 0.6); }
+.pmd__tabs { display: grid; gap: 12px; }
+.pmd__tabGroup { display: grid; gap: 6px; }
+.pmd__tabLabel { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+/* a partner tier's feature table (e.g. TheBlock's packages) */
+.pmd__rows { display: grid; margin: 0; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.pmd__rows > div { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; padding: 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.pmd__rows > div:nth-child(odd) { background: rgba(255, 255, 255, 0.03); }
+.pmd__rows > div:last-child { border-bottom: 0; }
+.pmd__rows dt { font-size: 14px; color: rgba(255, 255, 255, 0.75); }
+.pmd__rows dd { margin: 0; font-size: 14px; color: #ffffff; text-align: right; }

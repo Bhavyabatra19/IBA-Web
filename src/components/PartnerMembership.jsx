@@ -4,9 +4,10 @@
  * the site.
  *
  * What it shows, for the partner passed in:
- *   1. the partner's own offerings, `partner.offerings`, word for word as
- *      the client supplies them (none supplied yet: the block is left out
- *      until they are)
+ *   1. the partner's own tiers, `partner.tiers` ({ name, sub?, offerings }),
+ *      word for word as supplied, LESS every tier that is part of IBA
+ *      membership (`partner.ibaTiers`, e.g. ['Global Member']), as tabs
+ *      after the IBA block (none supplied yet: left out until they are)
  *   2. "Through IBA membership": which IBA classes include the partner's
  *      membership, read from the Membership page's own matrix row
  *      (`partner.matrix`, e.g. 'IBA-Block Connect'), so the two never
@@ -21,7 +22,7 @@
  * smooth scroll from capturing the wheel inside it.
  */
 
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Go } from '../sections/service/ServiceBlocks'
 import { PLANS, MATRIX, CLASSES } from './CorridorPlans'
 import { openEnquiry } from '../lib/enquiryStore'
@@ -43,6 +44,12 @@ export default function PartnerMembership({ partner }) {
   const row = partner.matrix ? MATRIX.find((r) => r[0] === partner.matrix) : null
   const included = row ? CLASSES.filter((_, i) => row[i + 1]) : []
   const related = (partner.related || []).map(benefit).filter(Boolean)
+  /* the partner's own tiers, less every one that is part of IBA membership */
+  const inIba = partner.ibaTiers || []
+  const otherTiers = (partner.tiers || []).filter((t) => !inIba.includes(t.name))
+  const [tierAt, setTierAt] = useState(0)
+  const shown = Math.min(tierAt, Math.max(otherTiers.length - 1, 0))
+  const groups = [...new Set(otherTiers.map((t) => t.group || ''))]
 
   const open = () => dlg.current?.showModal()
   const close = () => dlg.current?.close()
@@ -92,25 +99,6 @@ export default function PartnerMembership({ partner }) {
           </header>
           <p className="pmd__lede">{partner.text}</p>
 
-          {partner.offerings?.length > 0 && (
-            <section className="pmd__block">
-              <h3 className="pmd__h">{partner.name} offerings</h3>
-              <ul className="pmd__list">
-                {partner.offerings.map((o) => (
-                  <li key={o.t || o}>
-                    {o.t ? (
-                      <>
-                        <b>{o.t}</b>
-                        {o.d && <span>{o.d}</span>}
-                      </>
-                    ) : (
-                      <span>{o}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
 
           <section className="pmd__block">
             <h3 className="pmd__h">Through IBA membership</h3>
@@ -147,6 +135,81 @@ export default function PartnerMembership({ partner }) {
               </ul>
             )}
           </section>
+
+          {/* the partner's own tiers, less every tier that is part of IBA
+              membership (content review, 12-01): `partner.tiers`, word for
+              word as supplied; `partner.ibaTiers`, the names left out */}
+          {otherTiers.length > 0 && (
+            <section className="pmd__block">
+              <h3 className="pmd__h">
+                {inIba.length ? 'More ' : ''}
+                {partner.name} tiers
+              </h3>
+              {partner.tiersIntro && <p className="pmd__note">{partner.tiersIntro}</p>}
+              {otherTiers.length > 1 && (
+                <div className="pmd__tabs" role="tablist" aria-label={`${partner.name} tiers`}>
+                  {/* tiers in groups (e.g. individuals, companies) when the
+                      partner sorts them so; otherwise one row */}
+                  {groups.map((g) => (
+                    <div className="pmd__tabGroup" key={g || 'all'}>
+                      {g && <span className="pmd__tabLabel">{g}</span>}
+                      <div className="tmd__pick">
+                        {otherTiers.map((t, n) =>
+                          (t.group || '') === g ? (
+                            <button
+                              key={t.name}
+                              type="button"
+                              role="tab"
+                              aria-selected={n === shown}
+                              className="tmd__pickBtn"
+                              aria-pressed={n === shown}
+                              onClick={() => setTierAt(n)}
+                            >
+                              {t.name}
+                            </button>
+                          ) : null,
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <div className="pmd__tier" role={otherTiers.length > 1 ? 'tabpanel' : undefined}>
+                <p className="pmd__tierName">
+                  {otherTiers[shown].name}
+                  {otherTiers[shown].sub && <span> · {otherTiers[shown].sub}</span>}
+                </p>
+                {otherTiers[shown].lead && <p className="pmd__note">{otherTiers[shown].lead}</p>}
+                {/* a feature table ({ t, v } rows, e.g. "Podcast features: 2")
+                    or a list (text, or { t, d }) */}
+                {otherTiers[shown].offerings.some((o) => o.v !== undefined) ? (
+                  <dl className="pmd__rows">
+                    {otherTiers[shown].offerings.map((o) => (
+                      <div key={o.t}>
+                        <dt>{o.t}</dt>
+                        <dd>{o.v === true ? <span className="tmd__yes">✓ Included</span> : o.v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <ul className="pmd__list">
+                    {otherTiers[shown].offerings.map((o) => (
+                      <li key={o.t || o}>
+                        {o.t ? (
+                          <>
+                            <b>{o.t}</b>
+                            {o.d && <span>{o.d}</span>}
+                          </>
+                        ) : (
+                          <span>{o}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+          )}
 
           <div className="pmd__actions">
             {/* a button that closes this pop-up, then opens the Let's Talk
