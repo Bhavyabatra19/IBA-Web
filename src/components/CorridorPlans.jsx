@@ -18,6 +18,7 @@
 
 import { useEffect, useState } from 'react'
 import TierCard from './TierCard'
+import TierModal from './TierModal'
 import { Bullets } from './Kit'
 
 const ENQUIRY = 'Membership'
@@ -195,6 +196,15 @@ const fromHash = () => {
 
 export default function CorridorPlans() {
   const [track, setTrack] = useState(() => fromHash() || 'web360')
+  /* the tier pop-up (content review, 12-01): the tier opened, and the card
+     it was opened from, for focus to return to */
+  const [opened, setOpened] = useState(null)
+  const openTier = (p, from) => setOpened({ plan: p, from })
+  /* a click anywhere on a card opens it, except on its own links and buttons */
+  const onCard = (p) => (e) => {
+    if (e.target.closest('a, button')) return
+    openTier(p, e.currentTarget.querySelector('.mbr-tier__more'))
+  }
   const current = TRACKS.find((t) => t.key === track)
   const plans = PLANS[track]
 
@@ -242,7 +252,7 @@ export default function CorridorPlans() {
 
         <ul className={`cpl__plans${plans.length === 1 ? ' cpl__plans--single' : ''}`}>
           {plans.map((p) => (
-            <li className={`mbr-tier mbr-tier--${p.metal}`} key={p.name}>
+            <li className={`mbr-tier mbr-tier--${p.metal} mbr-tier--opens`} key={p.name} onClick={onCard(p)}>
               <div className="mbr-tier__top">
                 <TierCard metal={p.metal} label={p.name} />
               </div>
@@ -269,14 +279,28 @@ export default function CorridorPlans() {
                   ))}
                 </ol>
               )}
-              <a className="mbr-tier__cta" href="/connect" data-enquiry={ENQUIRY}>
-                Request Information
-              </a>
+              <div className="mbr-tier__ctas">
+                <a className="mbr-tier__cta" href="/connect" data-enquiry={ENQUIRY}>
+                  Request Information
+                </a>
+                {/* the same pop-up as a click on the card, for keyboards */}
+                <button type="button" className="mbr-tier__more" onClick={(e) => openTier(p, e.currentTarget)}>
+                  {track === 'web360' ? 'View benefits & compare' : 'View benefits'} <span aria-hidden="true">→</span>
+                </button>
+              </div>
             </li>
           ))}
         </ul>
 
         {track === 'web360' && <Compare />}
+        <TierModal
+          plan={opened?.plan || null}
+          plans={plans}
+          matrix={track === 'web360' ? MATRIX : null}
+          classes={CLASSES}
+          from={opened?.from}
+          onClose={() => setOpened(null)}
+        />
       </div>
     </div>
   )
