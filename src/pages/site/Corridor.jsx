@@ -155,12 +155,11 @@ const PREMIUM = [
 ]
 
 /* Corridor partners: the third section (content review, 11-10), now a
-   carousel (11-14): a short note on each and a link to its own membership
-   page, opened in a new tab. Logos from public/logos. TheCircle's mark is
+   carousel (11-14): a short note on each and an Explore membership pop-up
+   (components/PartnerMembership). Logos from public/logos. TheCircle's mark is
    cut from the supplied white wordmark (thecircle-wordmark-white.png) and
    set in IBA Black, so it reads on the white logo tile.
-   ⚠ TheBlock has no single company-membership page; the link goes to its
-   individual membership page (company membership is by email). */
+   No links to the partners' own websites (by request, 12-01). */
 const CORRIDOR_PARTNERS = [
   {
     key: 'theblock',
@@ -168,13 +167,69 @@ const CORRIDOR_PARTNERS = [
     logo: '/logos/eco/theblock-ae.png',
     /* the pop-up (components/PartnerMembership): which IBA classes include
        the partner, from the Membership matrix row, and the related class
-       benefits by title. `offerings` (the partner's own, word for word)
-       are added when supplied. */
+       benefits by title. The partner's own tiers go in `tiers`
+       ([{ name, sub?, offerings: [text | { t, d }] }], word for word), and
+       `ibaTiers` names every one that is part of IBA membership, which the
+       pop-up leaves out. To add when supplied. */
     matrix: 'IBA-Block Connect',
     related: ['Dubai Web3 Experience Center Access', 'Tokenization Launch & Ecosystem Enablement'],
+    /* its own packages, from TheBlock's Membership Packages brochure
+       (supplied 12-01): Connect, Access and Build. Connect is part of IBA
+       membership (IBA-Block Connect), so it is left out; no prices. */
+    ibaTiers: ['Connect'],
+    tiersIntro: 'Membership Packages · The Capital of Virtual Assets',
+    tiers: [
+      {
+        name: 'Connect',
+        offerings: [],
+      },
+      {
+        name: 'Access',
+        offerings: [
+          { t: 'Space access passes', v: '3' },
+          { t: 'Guest passes', v: '1' },
+          { t: 'Consultations (market, regulatory, technical)', v: '2h each' },
+          { t: 'Dedicated account manager', v: true },
+          { t: 'Web platform profile', v: true },
+          { t: 'Product/service showcase', v: true },
+          { t: 'Logo on the logo wall', v: true },
+          { t: 'Event access', v: 'Standard + VIP' },
+          { t: 'Workshops (seats)', v: '3' },
+          { t: 'Private/co-hosted events', v: '1 co-hosted' },
+          { t: 'Speaker opportunities', v: 'Events & conferences' },
+          { t: 'AMAs on X', v: '1' },
+          { t: 'Podcast features', v: '2' },
+          { t: 'Podcast studio time', v: '6h' },
+          { t: 'Announcement posts', v: true },
+          { t: 'Social media features', v: '2' },
+          { t: 'Newspaper features', v: 'Premium (2 editions)' },
+        ],
+      },
+      {
+        name: 'Build',
+        offerings: [
+          { t: 'Space access passes', v: '6' },
+          { t: 'Guest passes', v: '3' },
+          { t: 'Consultations (market, regulatory, technical)', v: '4h each' },
+          { t: 'Dedicated account manager', v: true },
+          { t: 'Web platform profile', v: true },
+          { t: 'Product/service showcase', v: true },
+          { t: 'Logo on the logo wall', v: true },
+          { t: 'Event access', v: 'Standard + VIP' },
+          { t: 'Workshops (seats)', v: 'Unlimited' },
+          { t: 'Private/co-hosted events', v: '1 private + 1 co-hosted' },
+          { t: 'Speaker opportunities', v: 'Priority access to all' },
+          { t: 'AMAs on X', v: '2' },
+          { t: 'Podcast features', v: '4' },
+          { t: 'Podcast studio time', v: '12h' },
+          { t: 'Announcement posts', v: true },
+          { t: 'Social media features', v: '4' },
+          { t: 'Newspaper features', v: 'Full-page (4 editions)' },
+        ],
+      },
+    ],
     tag: 'Dubai · UAE Experience Centre',
     text: 'Dubai’s home for virtual-asset companies at the World Trade Centre: workspace, community and a launchpad into the UAE for corridor members.',
-    href: 'https://the-block.com/individual-membership/',
   },
   {
     key: 'thecircle',
@@ -186,15 +241,99 @@ const CORRIDOR_PARTNERS = [
        entry; hosts its Capital Sessions at TheBlock, Dubai */
     tag: 'Capital & investor access',
     text: 'VC and capital introducers at TheBlock, Dubai, connecting founders with venture investors through curated introductions and Capital Sessions on investor readiness.',
-    href: 'https://the-block.com/the-circle/',
   },
   {
     key: 'taf',
     name: 'Tokenized Asset Foundation',
     logo: '/logos/partners/token-asset-foundation.jpg',
+    /* its own tiers, from the Foundation's Membership Guide (supplied 12-01,
+       "as listed at stofdn.com/membership · September 2026"), word for word;
+       no prices (the site shows none). None is part of IBA membership, so
+       all six are listed. */
+    tiersIntro:
+      'Choose your place in the tokenized asset economy. Membership connects you to the people, knowledge, visibility and opportunities shaping compliant digital markets.',
+    tiers: [
+      {
+        group: 'For issuers, founders & professionals',
+        name: 'Core',
+        sub: 'Essential access',
+        lead: 'Start with credibility, learning and a visible ecosystem presence.',
+        offerings: [
+          'Member Portal, webinars, events & RWA Forum',
+          'Official member badge',
+          '1 Standard vendor listing',
+          '1 issuer profile + 1 offering',
+          '5-day Buy Side trial + member pricing',
+        ],
+      },
+      {
+        group: 'For issuers, founders & professionals',
+        name: 'Growth',
+        sub: 'Most popular',
+        lead: 'Turn participation into market visibility and business development.',
+        offerings: [
+          'Everything in CORE',
+          'Up to 5 Enhanced vendor listings',
+          'Enhanced issuer profile + unlimited offerings',
+          'Branded content & social amplification',
+          'Priority programming + annual advisory session',
+        ],
+      },
+      {
+        group: 'For issuers, founders & professionals',
+        name: 'Founding',
+        sub: 'Highest visibility',
+        lead: 'Lead from the front with premium recognition and preferred positioning.',
+        offerings: [
+          'Everything in GROWTH',
+          'Annual Founding Member designation',
+          'Global launch press release',
+          'Featured profile + preferred placement',
+          'Advertising, introductions & priority visibility',
+        ],
+      },
+      {
+        group: 'For companies & institutions',
+        name: 'Corporate Core',
+        sub: 'Organizational access',
+        lead: 'Give your team an official presence across the Foundation ecosystem.',
+        offerings: [
+          'Platform and Member Portal access',
+          'Official Corporate Member badge',
+          'Up to 3 Standard vendor listings',
+          'Corporate profile + multi-seat access',
+          'Standards initiatives & working groups',
+        ],
+      },
+      {
+        group: 'For companies & institutions',
+        name: 'Corporate Growth',
+        sub: 'Most popular',
+        lead: 'Build awareness, authority and demand across your organization.',
+        offerings: [
+          'Everything in Corporate CORE',
+          'Up to 5 Enhanced vendor listings',
+          'Enhanced corporate profile',
+          'Branded content & social amplification',
+          'Priority programming + annual advisory session',
+        ],
+      },
+      {
+        group: 'For companies & institutions',
+        name: 'Corporate Founding',
+        sub: 'Premier corporate',
+        lead: 'Secure the Foundation’s highest level of corporate recognition.',
+        offerings: [
+          'Everything in Corporate GROWTH',
+          'Annual Corporate Founding designation',
+          'Global launch press release',
+          'Featured profile + preferred positioning',
+          'Advertising, introductions & institutional visibility',
+        ],
+      },
+    ],
     tag: 'Tokenization standards',
     text: 'Advancing tokenized assets and institutional adoption; IBA’s founder serves as its Chief Strategy Advisor.',
-    href: 'https://stofdn.com/membership',
   },
   /* added 11-27, in the client's words; the W3RC mark, supplied 11-27 */
   {
@@ -205,7 +344,6 @@ const CORRIDOR_PARTNERS = [
     wide: true,
     tag: 'Regulatory readiness & compliance',
     text: 'The featured regulatory readiness and compliance partner in IBA’s Web3 Corridor premium partner ecosystem.',
-    href: 'https://web3readyclarity.com/',
   },
 ]
 
