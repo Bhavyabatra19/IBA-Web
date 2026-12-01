@@ -237,6 +237,19 @@ const CORRIDOR_PARTNERS = [
     name: 'TheCircle',
     logo: '/logos/partners/thecircle.png',
     matrix: 'IBA-Circle Global Member',
+    /* what IBA-Circle Global Member gives (supplied 12-01), shown under the
+       IBA classes; Global Member is part of IBA membership, so it is not
+       listed again among TheCircle's own tiers */
+    ibaIncludes: [
+      'Ecosystem access',
+      'Global founder, investor and partner community',
+      'Online and in-person events',
+      'Directories',
+      'Founder resources',
+      '4 hours of mentor access per month',
+      '1 podcast recording',
+    ],
+    ibaTiers: ['Global Member'],
     related: ['Investment Readiness & Grant Opportunities', 'Global Visibility & Institutional Connections'],
     /* VC and capital introducers (content review, 11-27), not UAE market
        entry; hosts its Capital Sessions at TheBlock, Dubai */
@@ -408,6 +421,12 @@ export default function Corridor() {
         }
         lede="Gold members of the Indo–UAE Startup Xchange enter a structured 12-week launch sprint: a guided route from the decision to enter the other market to the first real signal from it, with corridor support at every stage."
       >
+        {/* 3D depth (12-01): shaded spheres drifting behind the content */}
+        <span className="gxc-orbs" aria-hidden="true">
+          <i className="gxc-orb gxc-orb--1" />
+          <i className="gxc-orb gxc-orb--2" />
+          <i className="gxc-orb gxc-orb--3" />
+        </span>
         <ol className="gxc-sprint" data-rise aria-label="The 12-week launch sprint">
           {SPRINT.map((s, i) => (
             <li className="gxc-phase" key={s.name} style={{ '--weeks': s.weeks }}>

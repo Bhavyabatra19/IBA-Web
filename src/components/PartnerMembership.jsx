@@ -117,6 +117,19 @@ export default function PartnerMembership({ partner }) {
                   })}
                 </ul>
                 <p className="pmd__note">{classLine}</p>
+                {/* what that tier gives, in the partner's words (12-01) */}
+                {partner.ibaIncludes?.length > 0 && (
+                  <ul className="pmd__ticks" aria-label={`${partner.matrix} includes`}>
+                    {partner.ibaIncludes.map((x) => (
+                      <li key={x}>
+                        <span className="pmd__tick" aria-hidden="true">
+                          ✓
+                        </span>
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </>
             ) : (
               <p className="pmd__note">
@@ -192,16 +205,19 @@ export default function PartnerMembership({ partner }) {
                     ))}
                   </dl>
                 ) : (
-                  <ul className="pmd__list">
+                  <ul className="pmd__ticks">
                     {otherTiers[shown].offerings.map((o) => (
                       <li key={o.t || o}>
+                        <span className="pmd__tick" aria-hidden="true">
+                          ✓
+                        </span>
                         {o.t ? (
-                          <>
+                          <span>
                             <b>{o.t}</b>
-                            {o.d && <span>{o.d}</span>}
-                          </>
+                            {o.d && <> {o.d}</>}
+                          </span>
                         ) : (
-                          <span>{o}</span>
+                          o
                         )}
                       </li>
                     ))}
