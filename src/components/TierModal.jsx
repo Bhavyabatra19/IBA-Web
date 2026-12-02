@@ -18,6 +18,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import TierCard from './TierCard'
+import { GoldBars } from './CorridorPlans'
 import { openEnquiry } from '../lib/enquiryStore'
 
 const ENQUIRY = 'Membership'
@@ -96,7 +97,7 @@ export default function TierModal({ plan, plans, matrix, classes, onClose, from 
           <>
             <header className="tmd__head">
               <div className="tmd__card" aria-hidden="true">
-                <TierCard metal={plan.metal} label={plan.name} />
+                {plan.art === 'gold-bars' ? <GoldBars /> : <TierCard metal={plan.metal} label={plan.name} />}
               </div>
               <div>
                 <p className="pmd__tag">{plan.sub}</p>

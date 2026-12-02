@@ -18,6 +18,13 @@
 
 import { useEffect, useState } from 'react'
 import TierCard from './TierCard'
+
+/* the Gold Xchange graphic: 3D gold bars (public/images/gold-bars.svg) */
+export const GoldBars = () => (
+  <span className="tbars" aria-hidden="true">
+    <img src="/images/gold-bars.svg" alt="" width="520" height="300" decoding="async" />
+  </span>
+)
 import TierModal from './TierModal'
 import { Bullets } from './Kit'
 
@@ -90,6 +97,8 @@ export const PLANS = {
   xchange: [
     {
       metal: 'gold',
+      /* a stack of 3D gold bars in place of the card (12-02) */
+      art: 'gold-bars',
       name: 'Gold Xchange',
       sub: '12-week Launch Sprint',
       audience: 'Startups ready for a structured India ↔ UAE launch',
@@ -254,7 +263,7 @@ export default function CorridorPlans() {
           {plans.map((p) => (
             <li className={`mbr-tier mbr-tier--${p.metal} mbr-tier--opens`} key={p.name} onClick={onCard(p)}>
               <div className="mbr-tier__top">
-                <TierCard metal={p.metal} label={p.name} />
+                {p.art === 'gold-bars' ? <GoldBars /> : <TierCard metal={p.metal} label={p.name} />}
               </div>
               <h3 className="mbr-tier__name">{p.name}</h3>
               <p className="cpl__sub">{p.sub}</p>
