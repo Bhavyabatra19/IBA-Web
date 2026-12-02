@@ -142,7 +142,8 @@ const PREMIUM = [
     body: 'A year-round membership for startups moving between India and the UAE: setup, compliance, market access, capital, talent and founder community.',
     cta: 'Explore the Xchange',
     href: '#xchange',
-    img: '/images/card-partnership.jpg',
+    /* a stack of 3D gold bars (12-01), shown in its own colours */
+    img: '/images/xchange-gold-bars.jpg',
   },
   {
     key: 'medal',
