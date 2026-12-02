@@ -359,6 +359,30 @@ const CORRIDOR_PARTNERS = [
     wide: true,
     tag: 'Regulatory readiness & compliance',
     text: 'The featured regulatory readiness and compliance partner in IBA’s Web3 Corridor premium partner ecosystem.',
+    /* its own tiers, as supplied (12-02): EXPLORE and CORE. SOLO is part of
+       IBA membership (IBA-Clarity SOLO), so it is not listed here. Each
+       description's first sentence is the tier's line, the rest its ticks */
+    ibaTiers: ['SOLO'],
+    tiers: [
+      {
+        name: 'EXPLORE',
+        lead: 'Ongoing access to CLARITY as questions and circumstances evolve.',
+        offerings: [
+          'Unlimited guided intakes',
+          'Memo-grade issue maps across twelve regulatory domains, with PDF and Word exports',
+          'Every future module released to EXPLORE',
+        ],
+      },
+      {
+        name: 'CORE',
+        lead: 'Institutional regulatory intelligence for business and compliance teams.',
+        offerings: [
+          'Everything in EXPLORE',
+          'A monthly Clarity-to-Strategy Intelligence briefing built on verified primary sources',
+          'A members-only monthly Strategic Report-Out on what those developments mean for the business',
+        ],
+      },
+    ],
   },
 ]
 
