@@ -233,7 +233,53 @@ const CORRIDOR_PARTNERS = [
     key: 'thecircle',
     name: 'TheCircle',
     logo: '/logos/partners/thecircle.png',
+    /* its own levels, from The IBA Circle · Startup Venture Ecosystem 2026
+       brochure (supplied 12-02), word for word; no prices (as across the
+       site). Level 1, Global Member, is part of IBA membership, so it is
+       left out; Levels 2 to 4 are listed. */
     ibaTiers: ['Global Member'],
+    tiersIntro: 'Start where you are. Upgrade as you grow.',
+    tiers: [
+      {
+        name: 'Global Member',
+        offerings: [],
+      },
+      {
+        name: 'Startup Member',
+        sub: 'Level 2',
+        lead: 'Strategic guidance to prepare for growth, fundraising, and market expansion without joining a formal accelerator. The most relevant pre-accelerator offer.',
+        offerings: [
+          { t: 'Strategic Advisory', d: 'Helping founders make better decisions before they become expensive mistakes.' },
+          { t: 'Investor Readiness', d: 'Professional fundraising preparation and commercial strategy.' },
+          { t: 'Revenue Growth', d: 'Strategic go-to-market and marketing advisory.' },
+          { t: 'Strategic Introductions', d: 'Curated introductions to relevant investors and partners, where appropriate.' },
+          { t: 'Tangible Benefits', d: 'Includes 2 complimentary IBA Circle events, 1 featured episode on The IBA Circle Podcast, and up to 12 hours/month of mentorship.' },
+          { t: 'Outcome:', d: 'Investor-ready & clear GTM strategy.' },
+        ],
+      },
+      {
+        name: 'Seed Accelerator',
+        sub: 'Level 3 · 3 months',
+        lead: 'The structured execution program for high-potential Seed companies preparing to raise capital and accelerate growth.',
+        offerings: [
+          { t: 'Structured Execution', d: 'Weekly strategy sessions, KPI reviews, and a clear growth roadmap.' },
+          { t: 'Investor Readiness', d: 'Comprehensive pitch deck, financial model, and data room review.' },
+          { t: 'Strategic Introductions', d: 'Curated introductions to investors, family offices, and mentors.' },
+          { t: 'Outcome:', d: 'Ready to raise capital.' },
+        ],
+      },
+      {
+        name: 'Series A Accelerator',
+        sub: 'Level 4 · 4 months',
+        lead: 'The institutional-capital and expansion program for startups preparing to scale, raise institutional capital and accelerate market expansion.',
+        offerings: [
+          { t: 'Institutional Fundraising', d: 'Dedicated fundraising strategy and curated introductions to institutional investors and VCs.' },
+          { t: 'Executive Positioning', d: 'Premium visibility and leadership branding within the ecosystem.' },
+          { t: 'International Expansion', d: 'Structured strategy for global growth, corporate introductions and new market entry.' },
+          { t: 'Outcome:', d: 'Institutional fundraising & global expansion.' },
+        ],
+      },
+    ],
     /* VC and capital introducers (content review, 11-27), not UAE market
        entry; hosts its Capital Sessions at TheBlock, Dubai */
     tag: 'Capital & investor access',
@@ -412,8 +458,27 @@ export default function Corridor() {
         }
       />
 
-      {/* The Gold Xchange cohort, straight under the hero (content review,
-          12-01): a premium band on a slowly moving gold ground, the facts
+      {/* Corridor memberships, straight under the hero (content review,
+          11-06): the three pathways as the home page's What IBA Does cards.
+          The plans themselves are on the Membership page. */}
+      <Section
+        id="memberships"
+        eyebrow="Corridor memberships"
+        title="Two pathways into the corridor."
+        lede="Choose the route that fits your next move: Web360 Club membership, from Club Class to Gold Class, or Global Market Expansion."
+      >
+        <div className="wd wd--duo wd--art wd--pillars">
+          <PillarCards cards={PATHWAYS} />
+        </div>
+        <div className="pk-actions" data-rise>
+          <Btn href="/membership">
+            Explore Membership <Arrow />
+          </Btn>
+        </div>
+      </Section>
+
+      {/* The Gold Xchange cohort, under Corridor memberships (content
+          review, 12-01; moved one down 12-02): a premium band on a slowly moving gold ground, the facts
           as gold badges and the sprint as a 12-week timeline, each phase as
           wide as its weeks */}
       <Section
@@ -477,25 +542,6 @@ export default function Corridor() {
               About the Xchange
             </Btn>
           </div>
-        </div>
-      </Section>
-
-      {/* Corridor memberships, straight under the hero (content review,
-          11-06): the three pathways as the home page's What IBA Does cards.
-          The plans themselves are on the Membership page. */}
-      <Section
-        id="memberships"
-        eyebrow="Corridor memberships"
-        title="Two pathways into the corridor."
-        lede="Choose the route that fits your next move: Web360 Club membership, from Club Class to Gold Class, or Global Market Expansion."
-      >
-        <div className="wd wd--duo wd--art wd--pillars">
-          <PillarCards cards={PATHWAYS} />
-        </div>
-        <div className="pk-actions" data-rise>
-          <Btn href="/membership">
-            Explore Membership <Arrow />
-          </Btn>
         </div>
       </Section>
 

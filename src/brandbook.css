@@ -15806,3 +15806,5 @@ button.cpn-partner__go:focus-visible { border-color: #ffffff; }
   line-height: 1;
   color: #ffffff;
 }
+/* a tick point with a title: the title on its own line, the line under it */
+.pmd__ticks li > span:not(.pmd__tick) b { display: block; margin-bottom: 2px; }
