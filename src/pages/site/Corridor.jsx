@@ -142,8 +142,7 @@ const PREMIUM = [
     body: 'A year-round membership for startups moving between India and the UAE: setup, compliance, market access, capital, talent and founder community.',
     cta: 'Explore the Xchange',
     href: '#xchange',
-    /* a stack of 3D gold bars (12-01), shown in its own colours */
-    img: '/images/xchange-gold-bars.jpg',
+    img: '/images/card-partnership.jpg',
   },
   {
     key: 'medal',
@@ -436,7 +435,7 @@ export default function Corridor() {
         </span>
         <ol className="gxc-sprint" data-rise aria-label="The 12-week launch sprint">
           {SPRINT.map((s, i) => (
-            <li className="gxc-phase" key={s.name} style={{ '--weeks': s.weeks }}>
+            <li className="gxc-phase" key={s.name} style={{ gridColumn: `span ${s.weeks}` }}>
               <span className="gxc-phase__track" aria-hidden="true">
                 <span className="gxc-phase__dot" />
               </span>
@@ -446,6 +445,14 @@ export default function Corridor() {
               </span>
               <h3 className="gxc-phase__name">{s.name}</h3>
               <p className="gxc-phase__body">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+        {/* the twelve weeks, under the phases they belong to */}
+        <ol className="gxc-weeks" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, w) => (
+            <li key={w} className={w === 2 || w === 7 ? 'is-end' : undefined}>
+              W{w + 1}
             </li>
           ))}
         </ol>
