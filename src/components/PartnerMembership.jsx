@@ -4,18 +4,13 @@
  * the site.
  *
  * What it shows, for the partner passed in:
- *   1. the partner's own tiers, `partner.tiers` ({ name, sub?, offerings }),
- *      word for word as supplied, LESS every tier that is part of IBA
- *      membership (`partner.ibaTiers`, e.g. ['Global Member']), as tabs
- *      after the IBA block (none supplied yet: left out until they are)
- *   2. "Through IBA membership": which IBA classes include the partner's
- *      membership, read from the Membership page's own matrix row
- *      (`partner.matrix`, e.g. 'IBA-Block Connect'), so the two never
- *      disagree, and the class benefits that relate to the partner
- *      (`partner.related`, by benefit title, from the same data)
- *   3. Enquire about membership (the Let's Talk form) and Compare all
- *      tiers (/membership#plans). No links to partners' own websites (by
- *      request, 12-01).
+ *   1. the partner's own tiers, `partner.tiers` ({ name, sub?, lead?,
+ *      offerings }), word for word as supplied, LESS every tier that is part
+ *      of IBA membership (`partner.ibaTiers`, e.g. ['Global Member']), as
+ *      tabs; left out until supplied
+ *   2. Enquire about membership (the Let's Talk form) and Compare all
+ *      tiers (/membership#plans). No links to partners' own websites, and
+ *      no "Through IBA membership" block (both by request, 12-01/12-02).
  *
  * A native <dialog>: Escape closes it, focus stays inside it while open
  * and returns to the button after. data-lenis-prevent keeps the page's
@@ -24,26 +19,13 @@
 
 import { useRef, useState } from 'react'
 import { Go } from '../sections/service/ServiceBlocks'
-import { PLANS, MATRIX, CLASSES } from './CorridorPlans'
 import { openEnquiry } from '../lib/enquiryStore'
 
 const ENQUIRY = 'Membership'
 
-/* the benefit text for a title, from any Web360 class */
-const benefit = (title) => {
-  for (const p of PLANS.web360) {
-    const b = p.benefits.find((x) => x.t === title)
-    if (b) return { ...b, cls: p.name }
-  }
-  return null
-}
-
 export default function PartnerMembership({ partner }) {
   const dlg = useRef(null)
   const opener = useRef(null)
-  const row = partner.matrix ? MATRIX.find((r) => r[0] === partner.matrix) : null
-  const included = row ? CLASSES.filter((_, i) => row[i + 1]) : []
-  const related = (partner.related || []).map(benefit).filter(Boolean)
   /* the partner's own tiers, less every one that is part of IBA membership */
   const inIba = partner.ibaTiers || []
   const otherTiers = (partner.tiers || []).filter((t) => !inIba.includes(t.name))
@@ -57,12 +39,6 @@ export default function PartnerMembership({ partner }) {
   const onBackdrop = (e) => {
     if (e.target === dlg.current) close()
   }
-
-  const classLine = !row
-    ? null
-    : included.length === CLASSES.length
-      ? `${partner.matrix} is included with every IBA membership class.`
-      : `${partner.matrix} is included with ${included.join(' and ')}.`
 
   return (
     <>
@@ -100,54 +76,6 @@ export default function PartnerMembership({ partner }) {
           <p className="pmd__lede">{partner.text}</p>
 
 
-          <section className="pmd__block">
-            <h3 className="pmd__h">Through IBA membership</h3>
-            {row ? (
-              <>
-                <ul className="pmd__classes" aria-label="IBA membership classes">
-                  {CLASSES.map((c) => {
-                    const on = included.includes(c)
-                    return (
-                      <li key={c} className={on ? 'is-in' : undefined}>
-                        <span aria-hidden="true">{on ? '✓' : '–'}</span>
-                        {c}
-                        <span className="sr-only">{on ? ', included' : ', not included'}</span>
-                      </li>
-                    )
-                  })}
-                </ul>
-                <p className="pmd__note">{classLine}</p>
-                {/* what that tier gives, in the partner's words (12-01) */}
-                {partner.ibaIncludes?.length > 0 && (
-                  <ul className="pmd__ticks" aria-label={`${partner.matrix} includes`}>
-                    {partner.ibaIncludes.map((x) => (
-                      <li key={x}>
-                        <span className="pmd__tick" aria-hidden="true">
-                          ✓
-                        </span>
-                        {x}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </>
-            ) : (
-              <p className="pmd__note">
-                Membership with {partner.name} through IBA is arranged on enquiry; the IBA team will share the details.
-              </p>
-            )}
-            {related.length > 0 && (
-              <ul className="pmd__list">
-                {related.map((b) => (
-                  <li key={b.t}>
-                    <b>{b.t}</b>
-                    <span>{b.d}</span>
-                    <em>{b.cls}</em>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
 
           {/* the partner's own tiers, less every tier that is part of IBA
               membership (content review, 12-01): `partner.tiers`, word for
@@ -155,7 +83,6 @@ export default function PartnerMembership({ partner }) {
           {otherTiers.length > 0 && (
             <section className="pmd__block">
               <h3 className="pmd__h">
-                {inIba.length ? 'More ' : ''}
                 {partner.name} tiers
               </h3>
               {partner.tiersIntro && <p className="pmd__note">{partner.tiersIntro}</p>}

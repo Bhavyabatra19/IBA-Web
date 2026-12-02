@@ -167,14 +167,11 @@ const CORRIDOR_PARTNERS = [
     key: 'theblock',
     name: 'TheBlock',
     logo: '/logos/eco/theblock-ae.png',
-    /* the pop-up (components/PartnerMembership): which IBA classes include
-       the partner, from the Membership matrix row, and the related class
-       benefits by title. The partner's own tiers go in `tiers`
+    /* the pop-up (components/PartnerMembership). The partner's own tiers
+       go in `tiers`
        ([{ name, sub?, offerings: [text | { t, d }] }], word for word), and
        `ibaTiers` names every one that is part of IBA membership, which the
        pop-up leaves out. To add when supplied. */
-    matrix: 'IBA-Block Connect',
-    related: ['Dubai Web3 Experience Center Access', 'Tokenization Launch & Ecosystem Enablement'],
     /* its own packages, from TheBlock's Membership Packages brochure
        (supplied 12-01): Connect, Access and Build. Connect is part of IBA
        membership (IBA-Block Connect), so it is left out; no prices. */
@@ -237,21 +234,7 @@ const CORRIDOR_PARTNERS = [
     key: 'thecircle',
     name: 'TheCircle',
     logo: '/logos/partners/thecircle.png',
-    matrix: 'IBA-Circle Global Member',
-    /* what IBA-Circle Global Member gives (supplied 12-01), shown under the
-       IBA classes; Global Member is part of IBA membership, so it is not
-       listed again among TheCircle's own tiers */
-    ibaIncludes: [
-      'Ecosystem access',
-      'Global founder, investor and partner community',
-      'Online and in-person events',
-      'Directories',
-      'Founder resources',
-      '4 hours of mentor access per month',
-      '1 podcast recording',
-    ],
     ibaTiers: ['Global Member'],
-    related: ['Investment Readiness & Grant Opportunities', 'Global Visibility & Institutional Connections'],
     /* VC and capital introducers (content review, 11-27), not UAE market
        entry; hosts its Capital Sessions at TheBlock, Dubai */
     tag: 'Capital & investor access',
@@ -355,7 +338,6 @@ const CORRIDOR_PARTNERS = [
     key: 'clarity',
     name: 'Clarity',
     logo: '/logos/partners/clarity.png',
-    matrix: 'IBA-Clarity SOLO',
     wide: true,
     tag: 'Regulatory readiness & compliance',
     text: 'The featured regulatory readiness and compliance partner in IBA’s Web3 Corridor premium partner ecosystem.',
