@@ -64,7 +64,7 @@ export const INSTITUTION_BENEFITS = [
 ]
 
 export const LEARNER_BENEFITS = [
-  { num: 'Learn', title: 'World-class programmes', text: 'Technical and non-technical blockchain training, integrated modules, diploma pathways and professional certifications.' },
+  { num: 'Learn', title: 'World-class programmes', text: 'Technical and non-technical blockchain training, Business Foundations programmes integrated modules, diploma pathways and professional certifications.' },
   { num: 'Build', title: 'Live projects', text: 'Industry cases, capstones, problem statements and hands-on project opportunities.' },
   { num: 'Experience', title: 'Internships', text: 'Virtual and on-site opportunities, including domestic and international pathways.' },
   { num: 'Explore', title: 'International pathways', text: 'Overseas joint sessions and opportunities to connect with global academic and industry communities.' },
