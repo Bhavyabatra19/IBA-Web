@@ -15808,3 +15808,13 @@ button.cpn-partner__go:focus-visible { border-color: #ffffff; }
 }
 /* a tick point with a title: the title on its own line, the line under it */
 .pmd__ticks li > span:not(.pmd__tick) b { display: block; margin-bottom: 2px; }
+/* Ecosystem partner wall: room for a two-line name under the logo
+   (Tokenized Asset Foundation, Visionera Academy, Monix Consultancy) */
+.pcx__page > .pcx__tile { gap: clamp(8px, 0.9vw, 12px); padding: 10px; }
+.pcx__page > .pcx__tile .pcx__badge { width: 54%; }
+.pcx__tile .pcx__name { font-size: clamp(12px, 0.7rem + 0.35vw, 17px); line-height: 1.2; }
+@media (max-width: 640px) {
+  .pcx__page > .pcx__tile { aspect-ratio: auto; min-height: 0; padding: 12px 6px; align-content: start; }
+  .pcx__page > .pcx__tile .pcx__badge { width: 62%; }
+  .pcx__tile .pcx__name { -webkit-line-clamp: 3; font-size: 12px; }
+}

@@ -27,6 +27,10 @@ const L = (f) => `/logos/partners/${f}.jpg`
 export const PARTNERS = [
   { name: 'TheBlock.', logo: '/logos/eco/theblock-ae.png' },
   { name: 'Tokenized Asset Foundation', logo: L('token-asset-foundation') },
+  /* added 12-04: Visionera Academy (the learning track in every Web360
+     Club class) and Monix Consultancy, logos as supplied */
+  { name: 'Visionera Academy', logo: '/logos/partners/visionera.png' },
+  { name: 'Monix Consultancy', logo: '/logos/partners/monix.png' },
   { name: 'Zoniqx', logo: '/logos/eco/zoniqx-com.png' },
   { name: 'Integra', logo: L('integra') },
   { name: 'Kula', logo: L('kula') },
