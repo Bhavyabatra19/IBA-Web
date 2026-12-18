@@ -11,6 +11,10 @@
  *   2. Enquire about membership (the Let's Talk form) and Compare all
  *      tiers (/membership#plans). No links to partners' own websites, and
  *      no "Through IBA membership" block (both by request, 12-01/12-02).
+ *   `partner.labels` ({ go, title, tiers, enquire }) rewords the pop-up for a
+ *   partner that offers something other than membership (Visionera Academy's
+ *   programmes). A partner with no tiers has no pop-up: its button opens the
+ *   enquiry form (12-18).
  *
  * A native <dialog>: Escape closes it, focus stays inside it while open
  * and returns to the button after. data-lenis-prevent keeps the page's
@@ -33,6 +37,14 @@ export default function PartnerMembership({ partner }) {
   const shown = Math.min(tierAt, Math.max(otherTiers.length - 1, 0))
   const groups = [...new Set(otherTiers.map((t) => t.group || ''))]
 
+  const labels = {
+    go: 'Explore membership',
+    title: `${partner.name} membership`,
+    tiers: `${partner.name} tiers`,
+    enquire: 'Enquire about membership',
+    ...partner.labels,
+  }
+
   const open = () => dlg.current?.showModal()
   const close = () => dlg.current?.close()
   /* a click on the dimmed backdrop (the dialog itself, outside its panel) */
@@ -40,10 +52,23 @@ export default function PartnerMembership({ partner }) {
     if (e.target === dlg.current) close()
   }
 
+  if (!otherTiers.length) {
+    return (
+      <button
+        type="button"
+        className="cpn-partner__go"
+        aria-label={`${labels.go} about ${partner.name}`}
+        onClick={(e) => openEnquiry({ topic: 'Web3 Corridor', from: e.currentTarget })}
+      >
+        {labels.go} <span aria-hidden="true">→</span>
+      </button>
+    )
+  }
+
   return (
     <>
       <button type="button" className="cpn-partner__go" onClick={open} aria-haspopup="dialog" ref={opener}>
-        Explore membership <span aria-hidden="true">→</span>
+        {labels.go} <span aria-hidden="true">→</span>
       </button>
 
       <dialog
@@ -69,7 +94,7 @@ export default function PartnerMembership({ partner }) {
             <div>
               <p className="pmd__tag">{partner.tag}</p>
               <h2 className="pmd__title" id={`pmd-${partner.key}`}>
-                {partner.name} membership
+                {labels.title}
               </h2>
             </div>
           </header>
@@ -83,11 +108,11 @@ export default function PartnerMembership({ partner }) {
           {otherTiers.length > 0 && (
             <section className="pmd__block">
               <h3 className="pmd__h">
-                {partner.name} tiers
+                {labels.tiers}
               </h3>
               {partner.tiersIntro && <p className="pmd__note">{partner.tiersIntro}</p>}
               {otherTiers.length > 1 && (
-                <div className="pmd__tabs" role="tablist" aria-label={`${partner.name} tiers`}>
+                <div className="pmd__tabs" role="tablist" aria-label={labels.tiers}>
                   {/* tiers in groups (e.g. individuals, companies) when the
                       partner sorts them so; otherwise one row */}
                   {groups.map((g) => (
@@ -166,7 +191,7 @@ export default function PartnerMembership({ partner }) {
                 openEnquiry({ topic: ENQUIRY, from: opener.current })
               }}
             >
-              Enquire about membership <span aria-hidden="true">→</span>
+              {labels.enquire} <span aria-hidden="true">→</span>
             </button>
             {/* closed from a wrapper: an onClick on Go would replace its own
                 navigation */}

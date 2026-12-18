@@ -411,6 +411,75 @@ const CORRIDOR_PARTNERS = [
       },
     ],
   },
+  /* added 12-18: the Academy's three programme levels, in brief, from the
+     IBA × Visionera Academy copy proposal (v3). All three come with the
+     Web360 Club classes, so they are listed WITHOUT prices (by request) and
+     have no `ibaTiers`: here the bundled levels are the point. The last tab
+     is what is taken outside the classes. The proposal names those services
+     but gives no pack list; add the packs to it when supplied. */
+  {
+    key: 'visionera',
+    name: 'Visionera Academy',
+    logo: '/logos/partners/visionera.png',
+    tag: 'Learning & capability',
+    text: 'The learning partner behind every Web360 Club class, with programmes from startup growth to executive level for founders and their teams.',
+    labels: { go: 'Explore programmes', title: 'Visionera Academy programmes', tiers: 'Programme levels', enquire: 'Enquire about programmes' },
+    tiersIntro: 'Three levels, each included with a Web360 Club class, plus services you can add separately.',
+    tiers: [
+      {
+        group: 'Included with membership',
+        name: 'Startup Growth',
+        sub: 'Level 1 · Club Class',
+        lead: 'The essentials for founders, on the IBA learning platform.',
+        offerings: [
+          'Sales essentials, entrepreneurship and AI',
+          'Tokenization and blockchain fundamentals for founders',
+          'Access for up to 3 team members',
+        ],
+      },
+      {
+        group: 'Included with membership',
+        name: 'Scale & Expansion',
+        sub: 'Level 2 · Premier Class',
+        lead: 'Programmes, workshops and cohorts for teams entering new markets.',
+        offerings: [
+          'Market entry readiness and market expansion',
+          'AI for leaders',
+          'Tokenomics and investor access',
+          'Access for up to 5 team members',
+        ],
+      },
+      {
+        group: 'Included with membership',
+        name: 'Executive',
+        sub: 'Level 3 · Gold Class',
+        lead: 'Executive learning for leadership teams, with an in-person option in Dubai.',
+        offerings: [
+          'Growth strategy and leadership across borders',
+          'Tokenization launch readiness and stablecoin structuring',
+          'Optional in-person programmes at the Dubai Web3 Experience Center',
+          'Access for up to 10 team members',
+        ],
+      },
+      {
+        group: 'À la carte',
+        name: 'Add-on services',
+        lead: 'Taken separately, at member pricing for every Web360 Club class.',
+        offerings: ['Corporate programmes', 'Mentoring', 'Coaching'],
+      },
+    ],
+  },
+  /* added 12-18. ⚠ No description or programmes supplied yet: the text says
+     only what is known. With no `tiers`, its button opens the enquiry form. */
+  {
+    key: 'monix',
+    name: 'Monix Consultancy',
+    logo: '/logos/partners/monix.png',
+    wide: true,
+    tag: 'Consultancy',
+    text: 'A consultancy partner in IBA’s Web3 Corridor ecosystem.',
+    labels: { go: 'Enquire' },
+  },
 ]
 
 const Arrow = () => <span aria-hidden="true">→</span>
