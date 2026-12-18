@@ -11,10 +11,10 @@
  *   2. Enquire about membership (the Let's Talk form) and Compare all
  *      tiers (/membership#plans). No links to partners' own websites, and
  *      no "Through IBA membership" block (both by request, 12-01/12-02).
- *   `partner.labels` ({ go, title, tiers, enquire }) rewords the pop-up for a
- *   partner that offers something other than membership (Visionera Academy's
- *   programmes). A partner with no tiers has no pop-up: its button opens the
- *   enquiry form (12-18).
+ *   `partner.labels` ({ go, title, tiers, enquire, topic, compare }) rewords
+ *   the pop-up for a partner that offers something other than membership
+ *   (Visionera Academy's programmes, Monix's packages); `compare: false`
+ *   leaves out Compare all tiers (12-18).
  *
  * A native <dialog>: Escape closes it, focus stays inside it while open
  * and returns to the button after. data-lenis-prevent keeps the page's
@@ -42,6 +42,8 @@ export default function PartnerMembership({ partner }) {
     title: `${partner.name} membership`,
     tiers: `${partner.name} tiers`,
     enquire: 'Enquire about membership',
+    topic: ENQUIRY,
+    compare: true,
     ...partner.labels,
   }
 
@@ -50,19 +52,6 @@ export default function PartnerMembership({ partner }) {
   /* a click on the dimmed backdrop (the dialog itself, outside its panel) */
   const onBackdrop = (e) => {
     if (e.target === dlg.current) close()
-  }
-
-  if (!otherTiers.length) {
-    return (
-      <button
-        type="button"
-        className="cpn-partner__go"
-        aria-label={`${labels.go} about ${partner.name}`}
-        onClick={(e) => openEnquiry({ topic: 'Web3 Corridor', from: e.currentTarget })}
-      >
-        {labels.go} <span aria-hidden="true">→</span>
-      </button>
-    )
   }
 
   return (
@@ -188,18 +177,20 @@ export default function PartnerMembership({ partner }) {
               className="pk-btn pk-btn--primary"
               onClick={() => {
                 close()
-                openEnquiry({ topic: ENQUIRY, from: opener.current })
+                openEnquiry({ topic: labels.topic, from: opener.current })
               }}
             >
               {labels.enquire} <span aria-hidden="true">→</span>
             </button>
             {/* closed from a wrapper: an onClick on Go would replace its own
                 navigation */}
-            <span className="pmd__go" onClickCapture={close}>
-              <Go className="pk-btn pk-btn--ghost" href="/membership#plans">
-                Compare all tiers
-              </Go>
-            </span>
+            {labels.compare && (
+              <span className="pmd__go" onClickCapture={close}>
+                <Go className="pk-btn pk-btn--ghost" href="/membership#plans">
+                  Compare all tiers
+                </Go>
+              </span>
+            )}
           </div>
         </div>
       </dialog>
