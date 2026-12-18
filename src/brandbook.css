@@ -13549,12 +13549,12 @@ img.ib__sectorIcon {
 }
 /* Above phone width every partner is on screen at once (content review,
    11-27): with two cards to a view out of three, the middle one stayed in
-   sight at every step and read as listed twice. Four across on a desktop,
+   sight at every step and read as listed twice. Three across on a desktop,
    two by two on a tablet, no arrows; phones keep the one-card carousel. */
 @media (min-width: 901px) {
   .cpn-partners .rail__track {
     grid-auto-flow: row;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* six partners, three by two (12-18) */
     grid-auto-columns: auto;
     overflow: visible;
   }

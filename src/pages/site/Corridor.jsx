@@ -411,6 +411,168 @@ const CORRIDOR_PARTNERS = [
       },
     ],
   },
+  /* added 12-18: the Academy's three programme levels, in brief, from the
+     IBA × Visionera Academy copy proposal (v3). All three come with the
+     Web360 Club classes, so they are listed WITHOUT prices (by request) and
+     have no `ibaTiers`: here the bundled levels are the point. The à la
+     carte tabs are from the client's content workbook (IBA Proposal,
+     Content F 2, "Visionera Academy"), titles only and no prices. */
+  {
+    key: 'visionera',
+    name: 'Visionera Academy',
+    logo: '/logos/partners/visionera.png',
+    tag: 'Learning & capability',
+    text: 'The learning partner behind every Web360 Club class, with programmes from startup growth to executive level for founders and their teams.',
+    labels: { go: 'Explore programmes', title: 'Visionera Academy programmes', tiers: 'Programmes', enquire: 'Enquire about programmes', topic: 'Web3 Corridor' },
+    tiersIntro: 'Three levels, each included with a Web360 Club class, plus à la carte trainings and coaching you can add separately.',
+    tiers: [
+      {
+        group: 'Included with membership',
+        name: 'Startup Growth',
+        sub: 'Level 1 · Club Class',
+        lead: 'The essentials for founders, on the IBA learning platform.',
+        offerings: [
+          'Sales essentials, entrepreneurship and AI',
+          'Tokenization and blockchain fundamentals for founders',
+          'Access for up to 3 team members',
+        ],
+      },
+      {
+        group: 'Included with membership',
+        name: 'Scale & Expansion',
+        sub: 'Level 2 · Premier Class',
+        lead: 'Programmes, workshops and cohorts for teams entering new markets.',
+        offerings: [
+          'Market entry readiness and market expansion',
+          'AI for leaders',
+          'Tokenomics and investor access',
+          'Access for up to 5 team members',
+        ],
+      },
+      {
+        group: 'Included with membership',
+        name: 'Executive & Institutional',
+        sub: 'Level 3 · Gold Class',
+        lead: 'Executive learning for leadership teams, with an in-person option in Dubai.',
+        offerings: [
+          'Growth strategy and leadership across borders',
+          'Tokenization launch readiness and stablecoin structuring',
+          'Optional in-person programmes at the Dubai Web3 Experience Center',
+          'Access for up to 10 team members',
+        ],
+      },
+      {
+        group: 'À la carte',
+        name: 'Half-day',
+        sub: 'Online or live',
+        lead: 'Leadership, communication and presence.',
+        offerings: [
+          'Magnet: Charisma & Presence',
+          'Assertive Communication',
+          'Leadership Communication',
+          'Communication in Multicultural Teams',
+          'Team Dynamics',
+          'Change Leadership',
+          'Executive Image Programme',
+          'The Human Side of AI',
+          'Cross-Border Expansion Executive Session',
+        ],
+      },
+      {
+        group: 'À la carte',
+        name: '1-day',
+        sub: 'Online or live',
+        lead: 'Sales performance, team leadership and change.',
+        offerings: [
+          'Targeting, Inbound & Outbound Qualification',
+          'AI for Sales Teams',
+          'Pipeline Truth',
+          'The Last 10%',
+          'Selling Across Cultures',
+          'First-Time Manager',
+          'Leading Change & The Human Advantage in the AI Era',
+          'Solving the Right Problem & From Idea to Action',
+        ],
+      },
+      {
+        group: 'À la carte',
+        name: '2-day',
+        sub: 'Online or live',
+        lead: 'Deeper programmes for sales, customer and relocating teams.',
+        offerings: [
+          'Presence in the Deal',
+          'From Seller to Sales Leader',
+          'Customer Success & Retention',
+          'Working & Living in a Different Country',
+        ],
+      },
+      {
+        group: 'À la carte',
+        name: 'Customised',
+        sub: 'Online or live',
+        lead: 'Built around your company’s needs, starting with a discovery session.',
+        offerings: [
+          'The Deal Room',
+          'Market Entry, incl. Channel & Partnership',
+          'Customer Success Transformation',
+          'From Idea to First Revenue',
+          'Selling to Machines',
+          'Scale-Up: Sales Culture & First Leadership Team',
+          'Growth Capital Readiness',
+          'AI Transformation (Sales, HR, Procurement)',
+          'Automation & New Workflows',
+          'Data-Driven Decisions',
+          'Leadership Team Effectiveness',
+        ],
+      },
+      {
+        group: 'À la carte',
+        name: 'Mentoring & coaching',
+        offerings: ['Student mentoring', 'Business coaching', 'Expert coaching'],
+      },
+    ],
+  },
+  /* added 12-18: its three packages, in brief, from the same workbook
+     ("Monix"); no prices (as across the site) */
+  {
+    key: 'monix',
+    name: 'Monix Consultancy',
+    logo: '/logos/partners/monix.png',
+    wide: true,
+    tag: 'Growth consultancy',
+    text: 'Growth consultancy for companies ready to scale: a clear diagnosis of what is holding growth back, then hands-on sprints to fix it.',
+    labels: { go: 'Explore packages', title: 'Monix Consultancy packages', tiers: 'Packages', enquire: 'Enquire about packages', topic: 'Web3 Corridor', compare: false },
+    tiersIntro: 'Start with the assessment, then choose the sprint that fits.',
+    tiers: [
+      {
+        name: 'Growth Index Assessment',
+        lead: 'A structured diagnostic of growth readiness across 11 dimensions, from a management interview and a review of your materials.',
+        offerings: [
+          'Growth Index score and growth phase',
+          'Comparison with companies at the same stage',
+          'Strengths and top three growth blockers',
+          'A roadmap with prioritised next steps, presented in a live debrief',
+        ],
+      },
+      {
+        name: 'Focus Sprint',
+        lead: 'Hands-on execution in one improvement area from the assessment, such as marketing, lead generation or value statements.',
+        offerings: [
+          'Finished, ready-to-use work for the chosen area',
+          'A short review of results and next steps',
+        ],
+      },
+      {
+        name: 'Growth Sprint',
+        lead: 'Hands-on execution in three improvement areas, including lead generation, to move from plans to a first test in the market.',
+        offerings: [
+          'Finished work for all three areas',
+          'A lead generation campaign run with your company',
+          'A results review with a 90-day plan',
+        ],
+      },
+    ],
+  },
 ]
 
 const Arrow = () => <span aria-hidden="true">→</span>
