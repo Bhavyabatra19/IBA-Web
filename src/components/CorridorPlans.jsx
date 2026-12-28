@@ -152,11 +152,11 @@ export const MATRIX = [
   /* across every class (by request, 11-23); its details to follow */
   ['IBA-Clarity SOLO', true, true, true],
   /* the Visionera Academy learning track (copy proposal v3.1, 12-04) */
-  ['Learner seats on the IBA learning platform', '3', '5', '10'],
-  ['Startup Growth programmes (LMS)', true, true, true],
+  ['Learner seats on the IBA learning platform', false, '5', '10'],
+  ['Startup Growth programmes (LMS)', false, true, true],
   ['Scale & Expansion programmes, workshops and cohorts', false, true, true],
   ['Executive programmes in person at the Dubai Web3 Experience Center', false, false, true],
-  ['Tokenization learning track', 'Fundamentals', 'Tokenomics & Investor Access', 'Launch Readiness & Stablecoin Structuring'],
+  ['Tokenization learning track', false, 'Tokenomics & Investor Access', 'Launch Readiness & Stablecoin Structuring'],
   ['Member pricing on corporate programmes, mentoring and coaching', true, true, true],
 ]
 export const CLASSES = ['Club Class', 'Premier Class', 'Gold Class']
