@@ -151,7 +151,8 @@ const PREMIUM = [
     body: 'A structured 12-week launch sprint for Gold members, from the decision to enter the other market to its first real signal, closing with a demo day.',
     cta: 'See the sprint',
     href: '#xchange-cohort',
-    img: '/images/corridor-gold.jpg',
+    /* a gold bar stamped GOLD XCHANGE, on the red-lit ground (by request, 12-28) */
+    img: '/images/corridor-gold-xchange.jpg',
   },
 ]
 
@@ -285,98 +286,51 @@ const CORRIDOR_PARTNERS = [
     tag: 'Capital & investor access',
     text: 'VC and capital introducers at TheBlock, Dubai, connecting founders with venture investors through curated introductions and Capital Sessions on investor readiness.',
   },
+  /* added 12-28, in place of the Tokenized Asset Foundation (by request):
+     LINKK's three business services, in brief, from its own site
+     (linkkglobal.com); no prices (as across the site). Its no-guarantee
+     terms are kept in `tiersIntro`. */
   {
-    key: 'taf',
-    name: 'Tokenized Asset Foundation',
-    logo: '/logos/partners/token-asset-foundation.jpg',
-    /* its own tiers, from the Foundation's Membership Guide (supplied 12-01,
-       "as listed at stofdn.com/membership · September 2026"), word for word;
-       no prices (the site shows none). None is part of IBA membership, so
-       all six are listed. */
-    tiersIntro:
-      'Choose your place in the tokenized asset economy. Membership connects you to the people, knowledge, visibility and opportunities shaping compliant digital markets.',
+    key: 'linkk',
+    name: 'LINKK Global',
+    logo: '/logos/partners/linkk-global.png',
+    wide: true,
+    tag: 'Venture building & UAE setup',
+    text: 'LINKK, by Limitless Capital, helps founders and businesses turn commercial priorities into practical execution and navigate UAE company setup.',
+    labels: { go: 'Explore services', title: 'LINKK Global services', tiers: 'Services', enquire: 'Enquire about services', topic: 'Web3 Corridor', compare: false },
+    tiersIntro: 'Scope and terms are agreed separately for each service. Funding, introductions, approvals and outcomes are not guaranteed.',
     tiers: [
       {
-        group: 'For issuers, founders & professionals',
-        name: 'Core',
-        sub: 'Essential access',
-        lead: 'Start with credibility, learning and a visible ecosystem presence.',
+        name: 'Venture Building',
+        lead: 'Hands-on strategy and execution for founders shaping a venture, strengthening a business or entering a market.',
         offerings: [
-          'Member Portal, webinars, events & RWA Forum',
-          'Official member badge',
-          '1 Standard vendor listing',
-          '1 issuer profile + 1 offering',
-          '5-day Buy Side trial + member pricing',
+          'A clearer proposition and commercial strategy',
+          'Go-to-market action plan',
+          'Capital readiness: business story and fundraising materials',
+          'Market entry and expansion brief',
+          'Execution support on defined tasks',
         ],
       },
       {
-        group: 'For issuers, founders & professionals',
-        name: 'Growth',
-        sub: 'Most popular',
-        lead: 'Turn participation into market visibility and business development.',
+        name: 'UAE Business Setup',
+        lead: 'For founders and businesses considering a UAE company, whether based locally or abroad.',
         offerings: [
-          'Everything in CORE',
-          'Up to 5 Enhanced vendor listings',
-          'Enhanced issuer profile + unlimited offerings',
-          'Branded content & social amplification',
-          'Priority programming + annual advisory session',
+          'Eligible setup routes compared by activity, ownership, visas and workspace',
+          'An itemised quotation',
+          'Market-entry priorities and practical next steps',
         ],
       },
       {
-        group: 'For issuers, founders & professionals',
-        name: 'Founding',
-        sub: 'Highest visibility',
-        lead: 'Lead from the front with premium recognition and preferred positioning.',
+        name: 'LINKK Advisory',
+        lead: 'Strategic and commercial advisory for institutions and family offices.',
         offerings: [
-          'Everything in GROWTH',
-          'Annual Founding Member designation',
-          'Global launch press release',
-          'Featured profile + preferred placement',
-          'Advertising, introductions & priority visibility',
-        ],
-      },
-      {
-        group: 'For companies & institutions',
-        name: 'Corporate Core',
-        sub: 'Organizational access',
-        lead: 'Give your team an official presence across the Foundation ecosystem.',
-        offerings: [
-          'Platform and Member Portal access',
-          'Official Corporate Member badge',
-          'Up to 3 Standard vendor listings',
-          'Corporate profile + multi-seat access',
-          'Standards initiatives & working groups',
-        ],
-      },
-      {
-        group: 'For companies & institutions',
-        name: 'Corporate Growth',
-        sub: 'Most popular',
-        lead: 'Build awareness, authority and demand across your organization.',
-        offerings: [
-          'Everything in Corporate CORE',
-          'Up to 5 Enhanced vendor listings',
-          'Enhanced corporate profile',
-          'Branded content & social amplification',
-          'Priority programming + annual advisory session',
-        ],
-      },
-      {
-        group: 'For companies & institutions',
-        name: 'Corporate Founding',
-        sub: 'Premier corporate',
-        lead: 'Secure the Foundation’s highest level of corporate recognition.',
-        offerings: [
-          'Everything in Corporate GROWTH',
-          'Annual Corporate Founding designation',
-          'Global launch press release',
-          'Featured profile + preferred positioning',
-          'Advertising, introductions & institutional visibility',
+          'Commercial strategy',
+          'Partnerships',
+          'International expansion',
+          'Individually agreed mandates',
         ],
       },
     ],
-    tag: 'Tokenization standards',
-    text: 'Advancing tokenized assets and institutional adoption; IBA’s founder serves as its Chief Strategy Advisor.',
   },
   /* added 11-27, in the client's words; the W3RC mark, supplied 11-27 */
   {
