@@ -61,8 +61,6 @@ export const PLANS = {
         { t: 'Funding Readiness & Investor Preparation', d: 'Growth advisory, pitch deck and business plan reviews, and tailored funding preparation assistance.' },
         { t: 'Exclusive Networking & Global Exposure', d: 'Curated roundtables, member roundups, Web3 Corridor introductions, Dubai co-hosted event privileges and special event pricing.' },
         { t: 'Visibility & Preferred Member Privileges', d: 'IBA LinkedIn spotlights, promotional opportunities, and preferential pricing on Web3 Corridor services and products.' },
-        /* the Visionera Academy learning track (IBA × Visionera Academy copy proposal v3.1, 12-04) */
-        { t: 'Learning & Capability', d: 'Academy access for up to 3 team members, with Startup Growth programmes on the IBA learning platform covering sales essentials, entrepreneurship, AI, and tokenization and blockchain fundamentals for founders.' },
       ],
     },
     {
