@@ -179,7 +179,7 @@ export const NAV = [
       {
         title: 'Web360 Club',
         items: [
-          { label: 'Club, Premier & Gold Class', icon: 'layers', desc: 'Three Web3 Corridor memberships, each building on the last.', href: '/membership#plans-web360' },
+          { label: 'Access, Club, Premier & Gold Class', icon: 'layers', desc: 'Four Web3 Corridor memberships, from first access to a Dubai presence.', href: '/membership#plans-web360' },
         ],
       },
       {

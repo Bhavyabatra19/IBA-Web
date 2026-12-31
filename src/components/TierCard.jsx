@@ -3,12 +3,13 @@
  * 11-13-2026; restyled 11-14-2026 to match the hero): a dark glass card
  * with a red neon rim, tilted and stacked over two cards beneath it, as in
  * the Membership hero render (public/images/membership-hero.webp), with the
- * tier's name on its face ("Club Class", "Premier Class", "Gold Class") and
- * a chip and line in the tier's metal. Pure SVG; the tilt and glow are in
+ * tier's name on its face ("Access Class", "Club Class", "Premier Class",
+ * "Gold Class") and a chip and line in the tier's metal. Pure SVG; the tilt and glow are in
  * brandbook.css (.tcard).
  */
 
 const METALS = {
+  steel: { hi: '#dcf1ff', mid: '#6aa9cf', lo: '#27506b' },
   bronze: { hi: '#ffd9bb', mid: '#d08a58', lo: '#7a4520' },
   silver: { hi: '#ffffff', mid: '#cfd3d9', lo: '#7b8089' },
   gold: { hi: '#fff4c2', mid: '#e3b73f', lo: '#8c6410' },

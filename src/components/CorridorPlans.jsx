@@ -1,8 +1,8 @@
 /**
- * Web3 Corridor membership plans behind tabs: the three Web360 Club
- * memberships (Club Class, Premier Class, Gold Class; content review,
- * 11-14-2026) and the Indo–UAE Startup Xchange, each with its three tier
- * cards. The cards reuse the
+ * Web3 Corridor membership plans behind tabs: the four Web360 Club
+ * memberships (Access Class, added 12-31-2026, then Club Class, Premier Class
+ * and Gold Class; content review, 11-14-2026) and the Indo–UAE Startup
+ * Xchange, each with its tier cards. The cards reuse the
  * site's tier card (.mbr-tier, with a TierCard in each metal); the tabs are styled in
  * brandbook.css (.cpl).
  *
@@ -35,7 +35,7 @@ const TRACKS = [
     key: 'web360',
     label: 'Web360 Club',
     title: 'Web360 Club Membership Benefits',
-    intro: 'Membership positioning: Club Class establishes ecosystem access and knowledge; Premier Class strengthens visibility, business development and commercial readiness; Gold Class delivers executive-level engagement, institutional positioning and priority growth opportunities in the heart of Dubai. Every class includes a learning track with Visionera Academy, from startup growth to executive programmes.',
+    intro: 'Membership positioning: Access Class opens the network, with a verified identity and funding preparation; Club Class establishes ecosystem access and knowledge; Premier Class strengthens visibility, business development and commercial readiness; Gold Class delivers executive-level engagement, institutional positioning and priority growth opportunities in the heart of Dubai. Learning with Visionera Academy starts at Premier Class, from startup growth to executive programmes.',
   },
   {
     key: 'xchange',
@@ -45,10 +45,28 @@ const TRACKS = [
 ]
 
 export const PLANS = {
-  /* the three Web3 Corridor memberships (content review, 11-14-2026): one
-     set of tiers in place of the Founder & Investor and Tokenization &
-     Institutions tracks */
+  /* the Web3 Corridor memberships (content review, 11-14-2026): one set of
+     tiers in place of the Founder & Investor and Tokenization & Institutions
+     tracks */
   web360: [
+    /* added 12-31-2026, copy as supplied. No `sub` (none was given).
+       IBA Linkk is not a MATRIX row until it is confirmed whether the higher
+       classes include it, so the pop-up's list from the matrix is headed "at
+       a glance" (`checksTitle`), not "Everything Access Class includes" */
+    {
+      metal: 'steel',
+      name: 'Access Class',
+      tagline: 'Discover • Connect',
+      includes: 'IBA Access Class Membership',
+      checksTitle: 'Access Class at a glance',
+      benefits: [
+        { t: 'Verified Identity & Secure Access', d: 'Club badge, IBA SafeVault for corporate documentation and KYC/KYB for data room.' },
+        { t: 'Access to IBA Linkk', d: 'Onboarding onto the startup-investor platform, and access to the global investor directory.' },
+        { t: 'Funding Readiness & Investor Preparation', d: 'Growth advisory, pitch deck and business plan reviews, and tailored funding preparation assistance.' },
+        { t: 'Networking & Global Exposure', d: 'Access to the global member directory, Web3 Corridor introductions, Dubai co-hosted event privileges and special event pricing.' },
+        { t: 'Visibility & Member Privileges', d: 'IBA LinkedIn spotlights, promotional opportunities, and preferential pricing on Web3 Corridor services and products.' },
+      ],
+    },
     {
       metal: 'bronze',
       name: 'Club Class',
@@ -61,8 +79,6 @@ export const PLANS = {
         { t: 'Funding Readiness & Investor Preparation', d: 'Growth advisory, pitch deck and business plan reviews, and tailored funding preparation assistance.' },
         { t: 'Exclusive Networking & Global Exposure', d: 'Curated roundtables, member roundups, Web3 Corridor introductions, Dubai co-hosted event privileges and special event pricing.' },
         { t: 'Visibility & Preferred Member Privileges', d: 'IBA LinkedIn spotlights, promotional opportunities, and preferential pricing on Web3 Corridor services and products.' },
-        /* the Visionera Academy learning track (IBA × Visionera Academy copy proposal v3.1, 12-04) */
-        { t: 'Learning & Capability', d: 'Academy access for up to 3 team members, with Startup Growth programmes on the IBA learning platform covering sales essentials, entrepreneurship, AI, and tokenization and blockchain fundamentals for founders.' },
       ],
     },
     {
@@ -77,7 +93,9 @@ export const PLANS = {
         { t: 'Investment Readiness & Grant Opportunities', d: 'Mock investor committee exposure, investment preparation, and advisory on blockchain grants and funding opportunities.' },
         { t: 'Talent Access & Technical Enablement', d: 'Priority access to the IBA talent pool, on-request technical interns, and expert support for innovation and execution.' },
         { t: 'Global Visibility & Thought Leadership', d: 'Startup podcasts, media exposure, white paper publishing support, and subsidized access to exclusive industry events and passes on request.' },
-        { t: 'Growth Learning & Team Capability', d: 'Academy access for up to 5 team members, with Scale & Expansion programmes in market entry readiness, market expansion, AI for leaders, and tokenomics and investor access.' },
+        /* the Visionera Academy learning track (IBA × Visionera Academy copy proposal v3.1, 12-04),
+           from Premier Class up (by request, 12-31) */
+        { t: 'Learning & Capability', d: 'Academy access for up to 3 team members, with Startup Growth programmes on the IBA learning platform covering sales essentials, entrepreneurship, AI, and tokenization and blockchain fundamentals for founders.' },
       ],
     },
     {
@@ -93,6 +111,7 @@ export const PLANS = {
         { t: 'Premium Business Establishment & Market Access', d: 'Dedicated support for establishing a Dubai presence, facilitating business operations, strategic partnerships and cross-border market expansion.' },
         { t: 'Tokenization Launch & Ecosystem Enablement', d: 'Privileged access to IBA’s premier Dubai partner, TheBlock, leveraging its ecosystem for tokenization launches, industry showcases, curated events and strategic networking.' },
         { t: 'Global Visibility & Institutional Connections', d: 'Enhanced brand positioning, media exposure, executive networking and curated introductions to investors, institutions and Web3 ecosystem leaders through the IBA Web3 Corridor.' },
+        { t: 'Growth Learning & Team Capability', d: 'Academy access for up to 5 team members, with Scale & Expansion programmes in market entry readiness, market expansion, AI for leaders, and tokenomics and investor access.' },
         { t: 'Executive Learning', d: 'Academy access for up to 10 team members on the IBA learning platform, covering growth strategy, leadership across borders and tokenization launch readiness, with the option of in-person executive programmes at the Dubai Web3 Experience Center.' },
       ],
     },
@@ -124,44 +143,48 @@ export const PLANS = {
 
 /* the full Web360 Club matrix (IBA Membership Matrix, 11-13-2026), row by
    row: what each class includes (true, or a note such as how many a year),
-   shown as a comparison table under the cards. No prices (by request). */
+   shown as a comparison table under the cards. No prices (by request).
+   Values follow the order of CLASSES. Access Class (12-31) is ticked only
+   where its supplied benefits support the row. */
 export const MATRIX = [
-  ['Verified Club badge', true, true, true],
-  ['IBA SafeVault: data room, corporate documents and KYC/KYB', true, true, true],
-  ['Roundtable invitations and the members’ roundup', '2 a year', '4 a year', '6 a year'],
-  ['Funding prep and assistance: growth advisory, deck and plan reviews', true, true, true],
-  ['Member pricing on Corridor services and products', true, true, true],
-  ['Dubai co-hosted event packages and special prices', true, true, true],
-  ['GTM blueprint', true, true, true],
-  ['Global member and partner directory', true, true, true],
-  ['Product advisory: blueprint analysis, lifecycle, expansion and business plan', true, true, true],
-  ['Mentoring on the regulatory framework', true, true, true],
-  ['Introduction to the Web3 Corridor promotions', true, true, true],
-  ['IBA promotion and LinkedIn spotlight', true, true, true],
-  ['Event passes, on request and subsidised', false, true, 'Connect: full service'],
-  ['Advisor on Board: KPI and milestone reviews, strategy sessions', false, true, true],
-  ['Startup podcast and media visibility', false, true, true],
-  ['Market readiness assessment', false, true, true],
-  ['On-request tech interns', false, true, true],
-  ['Access to the IBA talent pool', false, true, true],
-  ['Business set-up blueprint', false, true, true],
-  ['Expert Board Advisor support (6 months)', false, true, true],
-  ['Exposure to a mock investor committee', false, true, true],
-  ['White paper publishing support', false, true, true],
-  ['Blockchain grant advice and information', false, true, true],
-  ['IBA-Circle Global Member', false, true, true],
-  ['IBA-Block Connect', false, false, true],
-  /* across every class (by request, 11-23); its details to follow */
-  ['IBA-Clarity SOLO', true, true, true],
-  /* the Visionera Academy learning track (copy proposal v3.1, 12-04) */
-  ['Learner seats on the IBA learning platform', '3', '5', '10'],
-  ['Startup Growth programmes (LMS)', true, true, true],
-  ['Scale & Expansion programmes, workshops and cohorts', false, true, true],
-  ['Executive programmes in person at the Dubai Web3 Experience Center', false, false, true],
-  ['Tokenization learning track', 'Fundamentals', 'Tokenomics & Investor Access', 'Launch Readiness & Stablecoin Structuring'],
-  ['Member pricing on corporate programmes, mentoring and coaching', true, true, true],
+  ['Verified Club badge', true, true, true, true],
+  ['IBA SafeVault: data room, corporate documents and KYC/KYB', true, true, true, true],
+  ['Roundtable invitations and the members’ roundup', false, '2 a year', '4 a year', '6 a year'],
+  ['Funding prep and assistance: growth advisory, deck and plan reviews', true, true, true, true],
+  ['Member pricing on Corridor services and products', true, true, true, true],
+  ['Dubai co-hosted event packages and special prices', true, true, true, true],
+  ['GTM blueprint', false, true, true, true],
+  ['Global member and partner directory', 'Member directory', true, true, true],
+  ['Product advisory: blueprint analysis, lifecycle, expansion and business plan', false, true, true, true],
+  ['Mentoring on the regulatory framework', false, true, true, true],
+  ['Introduction to the Web3 Corridor promotions', true, true, true, true],
+  ['IBA promotion and LinkedIn spotlight', true, true, true, true],
+  ['Event passes, on request and subsidised', false, false, true, 'Connect: full service'],
+  ['Advisor on Board: KPI and milestone reviews, strategy sessions', false, false, true, true],
+  ['Startup podcast and media visibility', false, false, true, true],
+  ['Market readiness assessment', false, false, true, true],
+  ['On-request tech interns', false, false, true, true],
+  ['Access to the IBA talent pool', false, false, true, true],
+  ['Business set-up blueprint', false, false, true, true],
+  ['Expert Board Advisor support (6 months)', false, false, true, true],
+  ['Exposure to a mock investor committee', false, false, true, true],
+  ['White paper publishing support', false, false, true, true],
+  ['Blockchain grant advice and information', false, false, true, true],
+  ['IBA-Circle Global Member', false, false, true, true],
+  ['IBA-Block Connect', false, false, false, true],
+  /* across Club, Premier and Gold (by request, 11-23); its details to
+     follow. Not in the Access Class benefits as supplied, to be confirmed */
+  ['IBA-Clarity SOLO', false, true, true, true],
+  /* the Visionera Academy learning track (copy proposal v3.1, 12-04),
+     from Premier Class up (by request, 12-31) */
+  ['Learner seats on the IBA learning platform', false, false, '3', '10'],
+  ['Startup Growth programmes (LMS)', false, false, true, true],
+  ['Scale & Expansion programmes, workshops and cohorts', false, false, false, true],
+  ['Executive programmes in person at the Dubai Web3 Experience Center', false, false, false, true],
+  ['Tokenization learning track', false, false, 'Fundamentals', 'Launch Readiness & Stablecoin Structuring, plus Tokenomics & Investor Access'],
+  ['Member pricing on corporate programmes, mentoring and coaching', false, true, true, true],
 ]
-export const CLASSES = ['Club Class', 'Premier Class', 'Gold Class']
+export const CLASSES = ['Access Class', 'Club Class', 'Premier Class', 'Gold Class']
 
 const Mark = ({ v }) =>
   v === true ? (
@@ -277,7 +300,7 @@ export default function CorridorPlans() {
                 {p.art === 'gold-bars' ? <GoldBars /> : <TierCard metal={p.metal} label={p.name} />}
               </div>
               <h3 className="mbr-tier__name">{p.name}</h3>
-              <p className="cpl__sub">{p.sub}</p>
+              {p.sub && <p className="cpl__sub">{p.sub}</p>}
               {p.tagline && <p className="cpl__tagline">{p.tagline}</p>}
               {p.audience && (
                 <>

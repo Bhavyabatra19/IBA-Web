@@ -100,7 +100,7 @@ export default function TierModal({ plan, plans, matrix, classes, onClose, from 
                 {plan.art === 'gold-bars' ? <GoldBars /> : <TierCard metal={plan.metal} label={plan.name} />}
               </div>
               <div>
-                <p className="pmd__tag">{plan.sub}</p>
+                {plan.sub && <p className="pmd__tag">{plan.sub}</p>}
                 <h2 className="pmd__title" id="tmd-title">
                   {plan.name}
                 </h2>
@@ -129,7 +129,7 @@ export default function TierModal({ plan, plans, matrix, classes, onClose, from 
 
             {included.length > 0 && (
               <section className="pmd__block">
-                <h3 className="pmd__h">Everything {plan.name} includes</h3>
+                <h3 className="pmd__h">{plan.checksTitle || `Everything ${plan.name} includes`}</h3>
                 <ul className="tmd__checks">
                   {included.map(([label, ...v]) => (
                     <li key={label}>
@@ -193,7 +193,7 @@ export default function TierModal({ plan, plans, matrix, classes, onClose, from 
                       <th scope="col" key={p.name}>
                         <span className={`tmd__metal tmd__metal--${p.metal}`} aria-hidden="true" />
                         {p.name}
-                        <small>{p.sub}</small>
+                        {p.sub && <small>{p.sub}</small>}
                       </th>
                     ))}
                   </tr>

@@ -99,7 +99,7 @@ export const SEO = {
   '/membership': {
     title: 'IBA Membership | Join the India Blockchain Alliance',
     description:
-      'Join India Blockchain Alliance: the IBA Library, the member directory and the Web3 Corridor network, with Club, Premier and Gold tiers for founders and institutions.',
+      'Join India Blockchain Alliance: the IBA Library, the member directory and the Web3 Corridor network, with Access, Club, Premier and Gold tiers for founders and institutions.',
   },
   '/ecosystem': {
     title: 'IBA Ecosystem | Partners, Councils & Initiatives',
