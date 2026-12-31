@@ -153,7 +153,8 @@ const PREMIUM = [
     body: 'A structured 12-week launch sprint for Gold members, from the decision to enter the other market to its first real signal, closing with a demo day.',
     cta: 'See the sprint',
     href: '#xchange-cohort',
-    img: '/images/corridor-gold.jpg',
+    /* a gold bar stamped GOLD XCHANGE, on the red-lit ground (by request, 12-28) */
+    img: '/images/corridor-gold-xchange.jpg',
   },
 ]
 
