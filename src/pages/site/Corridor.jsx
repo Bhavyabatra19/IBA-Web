@@ -47,7 +47,8 @@ const HeroMap = () => (
 const FIGURES = [
   { value: '5', label: 'Connected geographic regions' },
   { value: '3', label: 'Distinct membership pathways' },
-  { value: '9', label: 'Membership tiers' },
+  /* the four Web360 Club classes and Gold Xchange */
+  { value: '5', label: 'Membership tiers' },
 ]
 
 const REGIONS = [
@@ -116,8 +117,8 @@ const PATHWAYS = [
   {
     key: 'founder',
     tag: 'Web360 Club',
-    title: 'Club, Premier & Gold Class',
-    body: 'Three Web3 Corridor memberships, each building on the last: advisory, funding readiness, visibility and a Dubai presence.',
+    title: 'Access, Club, Premier & Gold Class',
+    body: 'Four Web3 Corridor memberships, from first access to a Dubai presence: funding readiness, advisory and visibility along the way.',
     cta: 'See the tiers',
     href: '/membership#plans-web360',
     img: '/images/corridor-founder.jpg',
@@ -412,8 +413,8 @@ const CORRIDOR_PARTNERS = [
     ],
   },
   /* added 12-18: the Academy's three programme levels, in brief, from the
-     IBA × Visionera Academy copy proposal (v3). All three come with the
-     Web360 Club classes, so they are listed WITHOUT prices (by request) and
+     IBA × Visionera Academy copy proposal (v3). All three come with
+     Web360 Club classes (Club, Premier and Gold; not Access Class), so they are listed WITHOUT prices (by request) and
      have no `ibaTiers`: here the bundled levels are the point. The à la
      carte tabs are from the client's content workbook (IBA Proposal,
      Content F 2, "Visionera Academy"), titles only and no prices. */
@@ -422,7 +423,7 @@ const CORRIDOR_PARTNERS = [
     name: 'Visionera Academy',
     logo: '/logos/partners/visionera.png',
     tag: 'Learning & capability',
-    text: 'The learning partner behind every Web360 Club class, with programmes from startup growth to executive level for founders and their teams.',
+    text: 'The learning partner behind the Web360 Club, Premier and Gold classes, with programmes from startup growth to executive level for founders and their teams.',
     labels: { go: 'Explore programmes', title: 'Visionera Academy programmes', tiers: 'Programmes', enquire: 'Enquire about programmes', topic: 'Web3 Corridor' },
     tiersIntro: 'Three levels, each included with a Web360 Club class, plus à la carte trainings and coaching you can add separately.',
     tiers: [
@@ -627,7 +628,7 @@ export default function Corridor() {
         id="memberships"
         eyebrow="Corridor memberships"
         title="Two pathways into the corridor."
-        lede="Choose the route that fits your next move: Web360 Club membership, from Club Class to Gold Class, or Global Market Expansion."
+        lede="Choose the route that fits your next move: Web360 Club membership, from Access Class to Gold Class, or Global Market Expansion."
       >
         <div className="wd wd--duo wd--art wd--pillars">
           <PillarCards cards={PATHWAYS} />

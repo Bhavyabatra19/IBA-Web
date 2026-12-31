@@ -120,7 +120,7 @@ const JOURNEY = [
 const FAQ = [
   {
     q: 'Are Web360 Club and Indo–UAE Startup Xchange the same membership?',
-    a: 'No. Web360 Club offers the three Web3 Corridor memberships (Club Class, Premier Class and Gold Class); the Indo–UAE Startup Xchange is a separate membership, Gold Xchange, with its own terms and benefits.',
+    a: 'No. Web360 Club offers the four Web3 Corridor memberships (Access Class, Club Class, Premier Class and Gold Class); the Indo–UAE Startup Xchange is a separate membership, Gold Xchange, with its own terms and benefits.',
   },
   {
     q: 'How are membership terms shared?',
@@ -154,7 +154,7 @@ export default function Membership() {
         title="A network for every stage of growth"
         lede={[
           `IBA membership brings founders, investors, institutions and professionals into one network across the IBA Web3 Corridor: ${FACTS.members.text} members in ${FACTS.countries.text} countries.`,
-          'Structured across three membership tiers, with each level building on the benefits of the preceding tier.',
+          'Structured across four membership tiers: Access Class is the place to start, and Premier Class and Gold Class each build on the benefits of the preceding tier.',
           'See what the membership opens, compare the tiers, and join when you have found the right fit.',
         ]}
         actions={
@@ -199,7 +199,7 @@ export default function Membership() {
         id="plans"
         eyebrow="Pathways & tiers"
         title="Find the membership built for your ambition."
-        lede="Three Web3 Corridor memberships: Club Class, Premier Class and Gold Class, with each tier building on the benefits of the one before it. The Indo–UAE Startup Xchange, Gold Xchange, sits alongside them as its own membership."
+        lede="Four Web3 Corridor memberships: Access Class, Club Class, Premier Class and Gold Class. Access Class is the place to start, and Premier Class and Gold Class each build on the benefits of the tier before. The Indo–UAE Startup Xchange, Gold Xchange, sits alongside them as its own membership."
       >
         {/* the tiers in a dark glass panel, as the Expertise page's
             Consulting Stack sits in its white section */}

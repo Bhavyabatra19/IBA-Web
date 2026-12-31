@@ -19,8 +19,8 @@ const SLIDES = [
   },
   {
     tag: 'Web360 Club',
-    title: 'Club, Premier & Gold Class',
-    text: 'Three Web3 Corridor memberships, each building on the last: advisory, funding readiness, visibility and a Dubai presence.',
+    title: 'Access, Club, Premier & Gold Class',
+    text: 'Four Web3 Corridor memberships, from first access to a Dubai presence: funding readiness, advisory and visibility along the way.',
     href: '/membership#plans-web360',
   },
   {
