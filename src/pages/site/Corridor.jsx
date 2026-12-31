@@ -23,6 +23,7 @@ import PillarCards from '../../components/PillarCards'
 import PartnerMembership from '../../components/PartnerMembership'
 import CardRail from '../../components/CardRail'
 import { initials } from '../../data/partners'
+import { openEnquiry } from '../../lib/enquiryStore'
 
 const ENQUIRY = 'Web3 Corridor'
 
@@ -286,98 +287,18 @@ const CORRIDOR_PARTNERS = [
     tag: 'Capital & investor access',
     text: 'VC and capital introducers at TheBlock, Dubai, connecting founders with venture investors through curated introductions and Capital Sessions on investor readiness.',
   },
+  /* in place of the Tokenized Asset Foundation (by request, 12-31). Tag and
+     text are drafts. No tiers were supplied, so `enquire` gives the card a
+     plain enquiry button and no pop-up. Their LINKK Global platform is not
+     live yet: do not write that it is. Logo: linkkglobal.com, unaltered. */
   {
-    key: 'taf',
-    name: 'Tokenized Asset Foundation',
-    logo: '/logos/partners/token-asset-foundation.jpg',
-    /* its own tiers, from the Foundation's Membership Guide (supplied 12-01,
-       "as listed at stofdn.com/membership · September 2026"), word for word;
-       no prices (the site shows none). None is part of IBA membership, so
-       all six are listed. */
-    tiersIntro:
-      'Choose your place in the tokenized asset economy. Membership connects you to the people, knowledge, visibility and opportunities shaping compliant digital markets.',
-    tiers: [
-      {
-        group: 'For issuers, founders & professionals',
-        name: 'Core',
-        sub: 'Essential access',
-        lead: 'Start with credibility, learning and a visible ecosystem presence.',
-        offerings: [
-          'Member Portal, webinars, events & RWA Forum',
-          'Official member badge',
-          '1 Standard vendor listing',
-          '1 issuer profile + 1 offering',
-          '5-day Buy Side trial + member pricing',
-        ],
-      },
-      {
-        group: 'For issuers, founders & professionals',
-        name: 'Growth',
-        sub: 'Most popular',
-        lead: 'Turn participation into market visibility and business development.',
-        offerings: [
-          'Everything in CORE',
-          'Up to 5 Enhanced vendor listings',
-          'Enhanced issuer profile + unlimited offerings',
-          'Branded content & social amplification',
-          'Priority programming + annual advisory session',
-        ],
-      },
-      {
-        group: 'For issuers, founders & professionals',
-        name: 'Founding',
-        sub: 'Highest visibility',
-        lead: 'Lead from the front with premium recognition and preferred positioning.',
-        offerings: [
-          'Everything in GROWTH',
-          'Annual Founding Member designation',
-          'Global launch press release',
-          'Featured profile + preferred placement',
-          'Advertising, introductions & priority visibility',
-        ],
-      },
-      {
-        group: 'For companies & institutions',
-        name: 'Corporate Core',
-        sub: 'Organizational access',
-        lead: 'Give your team an official presence across the Foundation ecosystem.',
-        offerings: [
-          'Platform and Member Portal access',
-          'Official Corporate Member badge',
-          'Up to 3 Standard vendor listings',
-          'Corporate profile + multi-seat access',
-          'Standards initiatives & working groups',
-        ],
-      },
-      {
-        group: 'For companies & institutions',
-        name: 'Corporate Growth',
-        sub: 'Most popular',
-        lead: 'Build awareness, authority and demand across your organization.',
-        offerings: [
-          'Everything in Corporate CORE',
-          'Up to 5 Enhanced vendor listings',
-          'Enhanced corporate profile',
-          'Branded content & social amplification',
-          'Priority programming + annual advisory session',
-        ],
-      },
-      {
-        group: 'For companies & institutions',
-        name: 'Corporate Founding',
-        sub: 'Premier corporate',
-        lead: 'Secure the Foundation’s highest level of corporate recognition.',
-        offerings: [
-          'Everything in Corporate GROWTH',
-          'Annual Corporate Founding designation',
-          'Global launch press release',
-          'Featured profile + preferred positioning',
-          'Advertising, introductions & institutional visibility',
-        ],
-      },
-    ],
-    tag: 'Tokenization standards',
-    text: 'Advancing tokenized assets and institutional adoption; IBA’s founder serves as its Chief Strategy Advisor.',
+    key: 'linkk',
+    name: 'Linkk Global',
+    logo: '/logos/partners/linkk-global.png',
+    wide: true,
+    tag: 'Startup & investor network',
+    text: 'A Dubai-based partner supporting founders and businesses with venture building and UAE business setup.',
+    enquire: 'Enquire now',
   },
   /* added 11-27, in the client's words; the W3RC mark, supplied 11-27 */
   {
@@ -733,8 +654,19 @@ export default function Corridor() {
                 <span className="cpn-partner__tag">{p.tag}</span>
                 <h3 className="cpn-partner__name">{p.name}</h3>
                 <p className="cpn-partner__text">{p.text}</p>
-                {/* opens the partner's membership pop-up (content review, 11-30) */}
-                <PartnerMembership partner={p} />
+                {/* opens the partner's membership pop-up (content review, 11-30),
+                    or the enquiry form when there is nothing to list */}
+                {p.enquire ? (
+                  <button
+                    type="button"
+                    className="cpn-partner__go"
+                    onClick={(e) => openEnquiry({ topic: ENQUIRY, from: e.currentTarget })}
+                  >
+                    {p.enquire} <span aria-hidden="true">→</span>
+                  </button>
+                ) : (
+                  <PartnerMembership partner={p} />
+                )}
               </li>
             ))}
           </CardRail>

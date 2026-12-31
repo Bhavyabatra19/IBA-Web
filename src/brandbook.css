@@ -15157,8 +15157,8 @@ button.cpn-partner__go:focus-visible { border-color: #ffffff; }
 @media (max-width: 560px) { .tmd__checks { grid-template-columns: minmax(0, 1fr); } }
 .tmd__yes { color: #ff6a6f; font-weight: 600; }
 .tmd__no { color: rgba(255, 255, 255, 0.35); }
-.tmd__note { font-size: 12px; letter-spacing: 0.04em; color: #e6c766; }
-.tmd__checks .tmd__note { max-width: 15ch; }
+.tmd__note { font-size: 12px; line-height: 1.45; letter-spacing: 0.04em; color: #e6c766; }
+.tmd__checks .tmd__note { max-width: 22ch; }
 .tmd__pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .tmd__pickLabel { margin-right: 4px; font-size: 13px; color: rgba(255, 255, 255, 0.65); }
 .tmd__pickBtn {
