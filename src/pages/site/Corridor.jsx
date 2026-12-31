@@ -414,7 +414,7 @@ const CORRIDOR_PARTNERS = [
   },
   /* added 12-18: the Academy's three programme levels, in brief, from the
      IBA × Visionera Academy copy proposal (v3). All three come with
-     Web360 Club classes (Club, Premier and Gold; not Access Class), so they are listed WITHOUT prices (by request) and
+     Web360 Premier or Gold Class (by request, 12-31), so they are listed WITHOUT prices (by request) and
      have no `ibaTiers`: here the bundled levels are the point. The à la
      carte tabs are from the client's content workbook (IBA Proposal,
      Content F 2, "Visionera Academy"), titles only and no prices. */
@@ -423,14 +423,14 @@ const CORRIDOR_PARTNERS = [
     name: 'Visionera Academy',
     logo: '/logos/partners/visionera.png',
     tag: 'Learning & capability',
-    text: 'The learning partner behind the Web360 Club, Premier and Gold classes, with programmes from startup growth to executive level for founders and their teams.',
+    text: 'The learning partner behind the Web360 Premier and Gold classes, with programmes from startup growth to executive level for founders and their teams.',
     labels: { go: 'Explore programmes', title: 'Visionera Academy programmes', tiers: 'Programmes', enquire: 'Enquire about programmes', topic: 'Web3 Corridor' },
-    tiersIntro: 'Three levels, each included with a Web360 Club class, plus à la carte trainings and coaching you can add separately.',
+    tiersIntro: 'Three levels, included with Web360 Premier Class or Gold Class, plus à la carte trainings and coaching you can add separately.',
     tiers: [
       {
         group: 'Included with membership',
         name: 'Startup Growth',
-        sub: 'Level 1 · Club Class',
+        sub: 'Level 1 · Premier Class',
         lead: 'The essentials for founders, on the IBA learning platform.',
         offerings: [
           'Sales essentials, entrepreneurship and AI',
@@ -441,7 +441,7 @@ const CORRIDOR_PARTNERS = [
       {
         group: 'Included with membership',
         name: 'Scale & Expansion',
-        sub: 'Level 2 · Premier Class',
+        sub: 'Level 2 · Gold Class',
         lead: 'Programmes, workshops and cohorts for teams entering new markets.',
         offerings: [
           'Market entry readiness and market expansion',

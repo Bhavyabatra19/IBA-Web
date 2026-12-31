@@ -28,7 +28,7 @@ export const PARTNERS = [
   { name: 'TheBlock.', logo: '/logos/eco/theblock-ae.png' },
   { name: 'Tokenized Asset Foundation', logo: L('token-asset-foundation') },
   /* added 12-04: Visionera Academy (the learning track in the Web360
-     Club, Premier and Gold classes) and Monix Consultancy, logos as supplied */
+     Premier and Gold classes) and Monix Consultancy, logos as supplied */
   { name: 'Visionera Academy', logo: '/logos/partners/visionera.png' },
   { name: 'Monix Consultancy', logo: '/logos/partners/monix.png' },
   { name: 'Zoniqx', logo: '/logos/eco/zoniqx-com.png' },

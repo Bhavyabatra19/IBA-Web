@@ -35,7 +35,7 @@ const TRACKS = [
     key: 'web360',
     label: 'Web360 Club',
     title: 'Web360 Club Membership Benefits',
-    intro: 'Membership positioning: Access Class opens the network, with a verified identity and funding preparation; Club Class establishes ecosystem access and knowledge; Premier Class strengthens visibility, business development and commercial readiness; Gold Class delivers executive-level engagement, institutional positioning and priority growth opportunities in the heart of Dubai. Club, Premier and Gold Class each include a learning track with Visionera Academy, from startup growth to executive programmes.',
+    intro: 'Membership positioning: Access Class opens the network, with a verified identity and funding preparation; Club Class establishes ecosystem access and knowledge; Premier Class strengthens visibility, business development and commercial readiness; Gold Class delivers executive-level engagement, institutional positioning and priority growth opportunities in the heart of Dubai. Learning with Visionera Academy starts at Premier Class, from startup growth to executive programmes.',
   },
   {
     key: 'xchange',
@@ -79,8 +79,6 @@ export const PLANS = {
         { t: 'Funding Readiness & Investor Preparation', d: 'Growth advisory, pitch deck and business plan reviews, and tailored funding preparation assistance.' },
         { t: 'Exclusive Networking & Global Exposure', d: 'Curated roundtables, member roundups, Web3 Corridor introductions, Dubai co-hosted event privileges and special event pricing.' },
         { t: 'Visibility & Preferred Member Privileges', d: 'IBA LinkedIn spotlights, promotional opportunities, and preferential pricing on Web3 Corridor services and products.' },
-        /* the Visionera Academy learning track (IBA × Visionera Academy copy proposal v3.1, 12-04) */
-        { t: 'Learning & Capability', d: 'Academy access for up to 3 team members, with Startup Growth programmes on the IBA learning platform covering sales essentials, entrepreneurship, AI, and tokenization and blockchain fundamentals for founders.' },
       ],
     },
     {
@@ -95,7 +93,9 @@ export const PLANS = {
         { t: 'Investment Readiness & Grant Opportunities', d: 'Mock investor committee exposure, investment preparation, and advisory on blockchain grants and funding opportunities.' },
         { t: 'Talent Access & Technical Enablement', d: 'Priority access to the IBA talent pool, on-request technical interns, and expert support for innovation and execution.' },
         { t: 'Global Visibility & Thought Leadership', d: 'Startup podcasts, media exposure, white paper publishing support, and subsidized access to exclusive industry events and passes on request.' },
-        { t: 'Growth Learning & Team Capability', d: 'Academy access for up to 5 team members, with Scale & Expansion programmes in market entry readiness, market expansion, AI for leaders, and tokenomics and investor access.' },
+        /* the Visionera Academy learning track (IBA × Visionera Academy copy proposal v3.1, 12-04),
+           from Premier Class up (by request, 12-31) */
+        { t: 'Learning & Capability', d: 'Academy access for up to 3 team members, with Startup Growth programmes on the IBA learning platform covering sales essentials, entrepreneurship, AI, and tokenization and blockchain fundamentals for founders.' },
       ],
     },
     {
@@ -111,6 +111,7 @@ export const PLANS = {
         { t: 'Premium Business Establishment & Market Access', d: 'Dedicated support for establishing a Dubai presence, facilitating business operations, strategic partnerships and cross-border market expansion.' },
         { t: 'Tokenization Launch & Ecosystem Enablement', d: 'Privileged access to IBA’s premier Dubai partner, TheBlock, leveraging its ecosystem for tokenization launches, industry showcases, curated events and strategic networking.' },
         { t: 'Global Visibility & Institutional Connections', d: 'Enhanced brand positioning, media exposure, executive networking and curated introductions to investors, institutions and Web3 ecosystem leaders through the IBA Web3 Corridor.' },
+        { t: 'Growth Learning & Team Capability', d: 'Academy access for up to 5 team members, with Scale & Expansion programmes in market entry readiness, market expansion, AI for leaders, and tokenomics and investor access.' },
         { t: 'Executive Learning', d: 'Academy access for up to 10 team members on the IBA learning platform, covering growth strategy, leadership across borders and tokenization launch readiness, with the option of in-person executive programmes at the Dubai Web3 Experience Center.' },
       ],
     },
@@ -174,12 +175,13 @@ export const MATRIX = [
   /* across Club, Premier and Gold (by request, 11-23); its details to
      follow. Not in the Access Class benefits as supplied, to be confirmed */
   ['IBA-Clarity SOLO', false, true, true, true],
-  /* the Visionera Academy learning track (copy proposal v3.1, 12-04) */
-  ['Learner seats on the IBA learning platform', false, '3', '5', '10'],
-  ['Startup Growth programmes (LMS)', false, true, true, true],
-  ['Scale & Expansion programmes, workshops and cohorts', false, false, true, true],
+  /* the Visionera Academy learning track (copy proposal v3.1, 12-04),
+     from Premier Class up (by request, 12-31) */
+  ['Learner seats on the IBA learning platform', false, false, '3', '10'],
+  ['Startup Growth programmes (LMS)', false, false, true, true],
+  ['Scale & Expansion programmes, workshops and cohorts', false, false, false, true],
   ['Executive programmes in person at the Dubai Web3 Experience Center', false, false, false, true],
-  ['Tokenization learning track', false, 'Fundamentals', 'Tokenomics & Investor Access', 'Launch Readiness & Stablecoin Structuring'],
+  ['Tokenization learning track', false, false, 'Fundamentals', 'Launch Readiness & Stablecoin Structuring, plus Tokenomics & Investor Access'],
   ['Member pricing on corporate programmes, mentoring and coaching', false, true, true, true],
 ]
 export const CLASSES = ['Access Class', 'Club Class', 'Premier Class', 'Gold Class']

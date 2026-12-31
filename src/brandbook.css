@@ -13962,7 +13962,7 @@ img.ib__sectorIcon {
 }
 .cpl__table {
   width: 100%;
-  min-width: 620px;
+  min-width: 720px;
   border-collapse: collapse;
   color: rgba(255, 255, 255, 0.8);
   font-size: 14px;
@@ -13999,7 +13999,8 @@ img.ib__sectorIcon {
 .cpl__table tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
 .cpl__yes { color: #ff6a6f; font-weight: 700; }
 .cpl__no { color: rgba(255, 255, 255, 0.3); }
-.cpl__note { font-size: 13px; color: #ffffff; white-space: nowrap; }
+/* a long note wraps, so the table fits its panel on desktop */
+.cpl__note { display: inline-block; max-width: 24ch; font-size: 13px; color: #ffffff; text-wrap: balance; }
 
 /* Every section's eyebrow, title and subtext centred across the site (by
    request, 11-14-2026, as the Tokenization page already had it), so the
@@ -15156,7 +15157,8 @@ button.cpn-partner__go:focus-visible { border-color: #ffffff; }
 @media (max-width: 560px) { .tmd__checks { grid-template-columns: minmax(0, 1fr); } }
 .tmd__yes { color: #ff6a6f; font-weight: 600; }
 .tmd__no { color: rgba(255, 255, 255, 0.35); }
-.tmd__note { font-size: 12px; letter-spacing: 0.04em; color: #e6c766; white-space: nowrap; }
+.tmd__note { font-size: 12px; letter-spacing: 0.04em; color: #e6c766; }
+.tmd__checks .tmd__note { max-width: 15ch; }
 .tmd__pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .tmd__pickLabel { margin-right: 4px; font-size: 13px; color: rgba(255, 255, 255, 0.65); }
 .tmd__pickBtn {
@@ -15186,6 +15188,13 @@ button.cpn-partner__go:focus-visible { border-color: #ffffff; }
 .tmd__table tbody th { font-weight: 400; color: rgba(255, 255, 255, 0.82); line-height: 1.45; }
 .tmd__table tr:last-child th,
 .tmd__table tr:last-child td { border-bottom: 0; }
+/* phones: both classes fit beside the benefit */
+@media (max-width: 560px) {
+  .tmd__table th,
+  .tmd__table td { padding-inline: 8px; }
+  .tmd__table thead th { font-size: 13px; }
+  .tmd__table thead th small { letter-spacing: 0.04em; }
+}
 .tmd__table tr.is-diff { background: rgba(255, 74, 80, 0.1); }
 .tmd__table tr.is-diff th { color: #ffffff; }
 .tmd__metal { display: block; width: 18px; height: 18px; margin: 0 auto 6px; border-radius: 50%; }
