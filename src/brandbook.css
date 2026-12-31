@@ -13928,6 +13928,29 @@ img.ib__sectorIcon {
   grid-template-columns: minmax(0, 560px);
   justify-content: center;
 }
+/* short cards (by request, 12-31): closed, they match in height and fit one
+   screen; Show more opens one without stretching the others */
+.cpl__plans--open { align-items: start; }
+.cpl__plans:not(.cpl__plans--single) .mbr-tier { padding: 16px 20px 20px; }
+.cpl__plans:not(.cpl__plans--single) .tcard { max-width: 168px; }
+.cpl__plans:not(.cpl__plans--single) .mbr-tier__top { margin-bottom: 12px; }
+.cpl__plans:not(.cpl__plans--single) .mbr-tier__name { margin-bottom: 4px; }
+.cpl__plans:not(.cpl__plans--single) .cpl__tagline { margin: 2px 0 10px; letter-spacing: 0.1em; }
+.cpl__plans:not(.cpl__plans--single) .cpl__includes { margin-bottom: 6px; line-height: 1.4; }
+.cpl__plans .cpl__benefits { margin: 4px 0 8px; }
+.cpl__toggle {
+  align-self: flex-start;
+  margin: 0 0 14px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: #ff8a8e;
+  cursor: pointer;
+}
+.cpl__toggle:hover { color: #ffffff; }
+.cpl__toggle:focus-visible { outline: 2px solid #ff6a6f; outline-offset: 3px; }
 .cpl__compare {
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
 }

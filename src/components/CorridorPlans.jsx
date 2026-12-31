@@ -6,8 +6,9 @@
  * site's tier card (.mbr-tier, with a TierCard in each metal); the tabs are styled in
  * brandbook.css (.cpl).
  *
- * Each tier shows 4–5 key benefits and a Request Information button (by
- * request, 11-12-2026); the full lists are in the brochure.
+ * Each Web360 card is short, to fit one screen (by request, 12-31-2026): the
+ * first BRIEF benefits by title, then Show more opens that card in full, on
+ * its own. A Request Information button on each (by request, 11-12-2026).
  *
  * The corridor partners' benefit links (TheCircle, TheBlock) that sat above
  * the Web360 Club tier cards were removed by request (11-30-2026).
@@ -29,6 +30,9 @@ import TierModal from './TierModal'
 import { Bullets } from './Kit'
 
 const ENQUIRY = 'Membership'
+
+/* how many benefit titles a closed card shows */
+const BRIEF = 3
 
 const TRACKS = [
   {
@@ -242,6 +246,9 @@ export default function CorridorPlans() {
   /* the tier pop-up (content review, 12-01): the tier opened, and the card
      it was opened from, for focus to return to */
   const [opened, setOpened] = useState(null)
+  /* the cards opened with Show more, by name */
+  const [expanded, setExpanded] = useState([])
+  const toggle = (name) => setExpanded((x) => (x.includes(name) ? x.filter((n) => n !== name) : [...x, name]))
   const openTier = (p, from) => setOpened({ plan: p, from })
   /* a click anywhere on a card opens it, except on its own links and buttons */
   const onCard = (p) => (e) => {
@@ -293,8 +300,14 @@ export default function CorridorPlans() {
         {current.title && <h3 className="cpl__title">{current.title}</h3>}
         <p className="cpl__intro">{current.intro}</p>
 
-        <ul className={`cpl__plans${plans.length === 1 ? ' cpl__plans--single' : ''}`}>
-          {plans.map((p) => (
+        <ul
+          className={`cpl__plans${plans.length === 1 ? ' cpl__plans--single' : ''}${
+            plans.some((p) => expanded.includes(p.name)) ? ' cpl__plans--open' : ''
+          }`}
+        >
+          {plans.map((p, i) => {
+            const isOpen = expanded.includes(p.name)
+            return (
             <li className={`mbr-tier mbr-tier--${p.metal} mbr-tier--opens`} key={p.name} onClick={onCard(p)}>
               <div className="mbr-tier__top">
                 {p.art === 'gold-bars' ? <GoldBars /> : <TierCard metal={p.metal} label={p.name} />}
@@ -310,17 +323,34 @@ export default function CorridorPlans() {
               )}
               {p.summary && <p className="mbr-tier__why">{p.summary}</p>}
               {p.includes && <p className="cpl__includes">{p.includes}</p>}
-              {p.lead && <p className="cpl__lead">{p.lead}</p>}
+              {p.lead && isOpen && <p className="cpl__lead">{p.lead}</p>}
               {typeof p.benefits[0] === 'string' ? (
                 <Bullets items={p.benefits} />
               ) : (
-                <ol className="pk-bullets cpl__benefits">
-                  {p.benefits.map((b) => (
-                    <li key={b.t}>
-                      <strong>{b.t}:</strong> {b.d}
-                    </li>
-                  ))}
-                </ol>
+                <>
+                  <ol className="pk-bullets cpl__benefits" id={`cpl-benefits-${i}`}>
+                    {(isOpen ? p.benefits : p.benefits.slice(0, BRIEF)).map((b) => (
+                      <li key={b.t}>
+                        <strong>
+                          {b.t}
+                          {isOpen && ':'}
+                        </strong>
+                        {isOpen && ` ${b.d}`}
+                      </li>
+                    ))}
+                  </ol>
+                  <button
+                    type="button"
+                    className="cpl__toggle"
+                    aria-expanded={isOpen}
+                    aria-controls={`cpl-benefits-${i}`}
+                    onClick={() => toggle(p.name)}
+                  >
+                    {isOpen ? 'Show less' : 'Show more'}
+                    <span className="sr-only"> about {p.name}</span>
+                    <span aria-hidden="true">{isOpen ? ' –' : ' +'}</span>
+                  </button>
+                </>
               )}
               <div className="mbr-tier__ctas">
                 <a className="mbr-tier__cta" href="/connect" data-enquiry={ENQUIRY}>
@@ -332,7 +362,8 @@ export default function CorridorPlans() {
                 </button>
               </div>
             </li>
-          ))}
+            )
+          })}
         </ul>
 
         {track === 'web360' && <Compare />}
